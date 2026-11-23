@@ -41,9 +41,9 @@ A solução segue o que a professora pediu: pelo menos três gráficos básicos 
 
 [Aqui entra a gravação de tela do site.] Esta é a primeira seção do site, o meta. Quando clico em um campeão, por exemplo o Rumble no CBLOL, a rede de sinergia destaca as duplas dele em dourado, a dispersão de pick por vitória marca os parceiros e as barras listam as duplas mais frequentes, mostrando se a dupla vence mais ou menos que o Rumble sozinho. Os filtros do topo, liga, liga de comparação, time, lado do mapa e o brush na linha do tempo de patches, atualizam todas as visões ao mesmo tempo.
 
-### 6. H1 · O meta chega ~1 patch depois
+### 6. H1 · O meta chega atrasado? Quase não.
 
-O que os dados responderam. H1, parcialmente confirmada. Para cada campeão que passou de 30% de presença no draft, comparamos em que patch isso aconteceu no CBLOL e nas outras ligas. Em 61% dos casos o CBLOL chegou depois da LCK, e em 64% depois da LPL, com atraso mediano de um patch e diferença significativa. A similaridade do meta confirma: o CBLOL de hoje se parece mais com a LCK do patch anterior. Mas em relação à LEC e à LCS não existe atraso.
+O que os dados responderam. Na H1 encontramos e corrigimos um erro. A primeira análise dizia que o CBLOL adota os campeões cerca de um patch depois da Ásia, mas isso era efeito do calendário: o CBLOL não joga alguns patches que a LCK joga, como o 15.01, então a primeira adoção dele caía sempre no patch seguinte. Comparando só os patches que as duas ligas jogaram, não há atraso campeão a campeão: contra a LCK, 36% chegam depois, 28% no mesmo patch e 36% antes. Sobra um sinal fraco: em 68% dos patches, o meta do CBLOL se parece mais com o da LCK do patch anterior. Com a LPL, nem isso. Ou seja, o meta é praticamente sincronizado.
 
 ### 7. H2 · Mais viradas no CBLOL? Não.
 
@@ -59,8 +59,8 @@ Por isso reformulamos o teste da H3: usamos só os torneios internacionais, onde
 
 ### 10. O que mudou desde a proposta
 
-Algumas decisões mudaram em relação à proposta. Incluímos LCS, LCP e a Esports World Cup, que trazem mais confrontos entre regiões. Em vez de descartar os jogos incompletos da LPL, eles entram nas análises de draft. A H3 passou a ser medida só nos internacionais. O lado azul ganhou pontos com intervalo de confiança, porque o eixo não começa em zero. A presença por patch usa média móvel. E a rede ganhou os ícones dos campeões.
+Algumas decisões mudaram em relação à proposta. Incluímos LCS, LCP e a Esports World Cup, que trazem mais confrontos entre regiões. Em vez de descartar os jogos incompletos da LPL, eles entram nas análises de draft. A H3 passou a ser medida só nos internacionais. O lado azul ganhou pontos com intervalo de confiança, porque o eixo não começa em zero. A presença por patch usa média móvel. A rede ganhou os ícones dos campeões. E corrigimos o cálculo do atraso da H1, que agora só compara patches que as duas ligas jogaram.
 
 ### 11. Onde estamos e o que falta até 01/12
 
-Para fechar, o resumo: H1 parcialmente confirmada, o CBLOL segue a Ásia com cerca de um patch de atraso; H2 refutada, não há mais viradas no CBLOL; o lado azul tem vantagem real; e a H3 se confirma com ressalvas nos internacionais. O cronograma está em dia: dados, hipóteses e todas as visualizações coordenadas já estão prontos, e o site já está publicado no GitHub Pages. Nesta semana fazemos a narrativa guiada, a estética, a versão para celular e testes com colegas; no dia 1º entregamos, e no dia 2 apresentamos. Obrigado!
+Para fechar, o resumo: a H1 ficou só com um sinal fraco, não há atraso campeão a campeão e o meta do CBLOL só lembra um pouco o da LCK do patch anterior; H2 refutada, não há mais viradas no CBLOL; o lado azul tem vantagem real; e a H3 se confirma com ressalvas nos internacionais. O cronograma está em dia: dados, hipóteses e todas as visualizações coordenadas já estão prontos, e o site já está publicado no GitHub Pages. Nesta semana fazemos a narrativa guiada, a estética, a versão para celular e testes com colegas; no dia 1º entregamos, e depois apresentamos em aula. Obrigado!
