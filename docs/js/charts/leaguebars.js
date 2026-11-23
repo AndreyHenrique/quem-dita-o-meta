@@ -109,7 +109,7 @@ export function divergingBars(el) {
       .attr("fill", b => b.s.color)
       .attr("d", b => b.v == null ? "" : hbarPath(x(0), x(b.v), (grp - series.length * (bh + 2)) / 2 + b.j * (bh + 2), bh))
       .on("pointerenter", (ev, b) => showTip(ev, { title: `${b.g.label} · ${b.s.name}`, rows: [
-        { label: "Δ ouro aos 15", value: fmtSigned(b.v) },
+        { label: "Diferença de ouro aos 15 min", value: fmtSigned(b.v) },
         { label: "Partidas", value: String(b.s.n) }] }))
       .on("pointermove", moveTip).on("pointerleave", hideTip);
   }

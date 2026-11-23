@@ -50,7 +50,7 @@ export function bars(el, { champions, onSelect }) {
       g.select("path.a").attr("fill", C.gold).attr("d", d => hbarPath(m.l, x(d.n), y0, bh));
       g.select("path.b").attr("d", "");
       g.select("text.val").attr("x", d => x(d.n) + 6).attr("y", row / 2 + 2).attr("dominant-baseline", "middle")
-        .text(d => `${d.n} · ${fmtPct(d.wr)} ${d.delta == null ? "" : d.delta >= 0 ? "▲" : "▼"}`);
+        .text(d => `${d.n} · ${fmtPct(d.wr)}${d.delta == null ? "" : ` (${d.delta >= 0 ? "+" : "−"}${Math.round(Math.abs(d.delta) * 100)})`}`);
     }
     g.select("rect.hit").attr("x", 0).attr("width", W).attr("height", row);
     g.on("click", (ev, d) => onSelect(d.c))
