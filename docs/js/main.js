@@ -153,7 +153,7 @@ function updateChamp() {
   const mode = br.render({ stats, pairs, selected: c });
   if (mode === "pairs") {
     $("bars-title").textContent = `Duplas mais frequentes com ${CH[c].n}`;
-    $("bars-sub").textContent = "Jogos juntos no mesmo time · taxa de vitória da dupla (▲ acima / ▼ abaixo da média do campeão).";
+    $("bars-sub").textContent = "Jogos juntos no mesmo time · taxa de vitória da dupla e, entre parênteses, a diferença para a média do campeão, em pontos percentuais.";
     legend($("bars-legend"), [{ type: "sw", color: C.gold, label: "jogos juntos" }]);
   } else {
     $("bars-title").textContent = "Campeões mais presentes";
@@ -299,7 +299,7 @@ function renderTable(list) {
   const sorted = [...list].sort((a, b) => b.n - a.n);
   $("pc-count").textContent = `(${list.length})`;
   const head = document.createElement("tr");
-  ["Jogador", "Time", "Liga", "Jogos", "V%", "KDA", "Δ ouro @15"].forEach((h, i) => {
+  ["Jogador", "Time", "Liga", "Jogos", "V%", "KDA", "Dif. ouro 15 min"].forEach((h, i) => {
     const th = document.createElement("th"); th.textContent = h; if (i >= 3) th.className = "num"; head.append(th);
   });
   const color = L => (L === state.league ? C.focus : L === state.compare ? C.compare : C.neutral);
@@ -346,7 +346,7 @@ function renderVerdicts() {
     { tag: "yes", t: "Confirmada", h: "Lado azul tem vantagem",
       p: `O azul vence ${fmtPct(b.ALL.blue_wr, 1)} de ${fmtInt(b.ALL.n)} partidas (p < 0,001). No CBLOL, ${fmtPct(b.CBLOL.blue_wr, 1)}. A vantagem existe em todas as ligas analisadas.` },
     { tag: "part", t: "Confirmada com ressalvas", h: "H3 · A diferença está no início do jogo",
-      p: `Contra times da LCK e da LPL, os brasileiros chegam aos 15 min com ${fmtSigned(h.CBLOL_vs_LCK_LPL.gd15_mean_player)} de ouro por jogador. O dano também é menor, mas é consequência de perder. São só ${h.CBLOL_vs_LCK_LPL.games} jogos, e Δ@15 não é comparável entre ligas domésticas.` },
+      p: `Contra times da LCK e da LPL, os brasileiros chegam aos 15 min com ${fmtSigned(h.CBLOL_vs_LCK_LPL.gd15_mean_player)} de ouro por jogador. O dano também é menor, mas é consequência de perder. São só ${h.CBLOL_vs_LCK_LPL.games} jogos, e a diferença de ouro aos 15 min não é comparável entre ligas domésticas.` },
   ];
   $("verdicts").replaceChildren(...items.map(it => {
     const d = document.createElement("div"); d.className = "verdict";

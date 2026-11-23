@@ -73,7 +73,7 @@ export function goldChart(el) {
   const zero = svg.append("line").attr("class", "ref-line"), half = svg.append("line").attr("class", "ref-line");
   const gS = svg.append("g");
   const cross = svg.append("line").attr("stroke", C.text3).attr("opacity", 0);
-  const xt = svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle").text("Δ ouro aos 15 min (time)");
+  const xt = svg.append("text").attr("class", "axis-title").attr("text-anchor", "middle").text("Diferença de ouro aos 15 min (time)");
   const overlay = svg.append("rect").attr("fill", "transparent");
   const LIM = 6000;
 

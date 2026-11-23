@@ -10,8 +10,8 @@ export const AXES = [
   { k: "dmg", label: "% do dano", fmt: v => fmtPct(v, 1) },
   { k: "cspm", label: "CS/min", fmt: v => fmtNum(v, 1) },
   { k: "vspm", label: "Visão/min", fmt: v => fmtNum(v, 2) },
-  { k: "gd15", label: "Δ ouro @15", fmt: v => fmtSigned(v) },
-  { k: "csd15", label: "Δ CS @15", fmt: v => fmtSigned(v, 1) },
+  { k: "gd15", label: "Dif. ouro 15 min", fmt: v => fmtSigned(v) },
+  { k: "csd15", label: "Dif. CS 15 min", fmt: v => fmtSigned(v, 1) },
 ];
 
 export const playerKey = p => `${p.name}|${p.team}|${p.L}|${p.Y}|${p.pos}`;
