@@ -1,12 +1,12 @@
 :root {
-  --bg: #0B1726;
-  --bg-alt: #0F1E30;
-  --card: #13253A;
-  --card-line: #24384D;
+  --bg: #070707;
+  --bg-alt: #0C0C0D;
+  --card: #141415;
+  --card-line: #2A2A2D;
   --gold: #C8AA6E;
   --cream: #F0E6D2;
   --body: #C9C2B2;
-  --muted: #8E9AA6;
+  --muted: #96969B;
   --teal: #0AC8B9;
   --blue: #3987E5;
   --orange: #D95926;
@@ -24,7 +24,7 @@ section {
 }
 section.alt { background: var(--bg-alt); }
 section.content { padding: 104px 128px 160px; }
-section.cover { background: linear-gradient(135deg, #0D1F35 0%, #08111D 70%); }
+section.cover { background: linear-gradient(135deg, #161616 0%, #050505 70%); }
 
 .kicker { font-size: 24px; letter-spacing: 6px; color: var(--teal); text-transform: uppercase; font-weight: 600; margin: 0 0 20px; }
 .title { font-family: 'Cinzel', Georgia, serif; font-size: 132px; color: var(--gold); font-weight: 700; line-height: 1.04; margin: 0; }
@@ -38,8 +38,8 @@ h2 { font-family: 'Cinzel', Georgia, serif; font-size: 60px; color: var(--gold);
 .small { font-size: 24px; line-height: 1.35; color: var(--muted); margin: 0; }
 .strong { color: var(--cream); font-weight: 600; }
 
-.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: #6F7C88; margin: 0; }
-.pg { position: absolute; left: 1592px; bottom: 64px; width: 200px; text-align: right; font-size: 24px; color: #6F7C88; margin: 0; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1300px; font-size: 24px; color: #7A7A80; margin: 0; }
+.pg { position: absolute; left: 1592px; bottom: 64px; width: 200px; text-align: right; font-size: 24px; color: #7A7A80; margin: 0; }
 .pg::after { content: counter(page); }
 
 .row { display: flex; gap: 40px; }
@@ -63,13 +63,13 @@ h2 { font-family: 'Cinzel', Georgia, serif; font-size: 60px; color: var(--gold);
 .tag-part { background: #3D3214; color: #F5C45A; }
 .tag-no { background: #45191B; color: #F59A9A; }
 
-.shot { border-radius: 14px; object-fit: contain; background: #0F1923; }
+.shot { border-radius: 14px; object-fit: contain; background: #050505; }
 
 .step { display: flex; gap: 20px; align-items: flex-start; }
 .step-n { font-family: 'Cinzel', Georgia, serif; font-size: 44px; color: var(--gold); font-weight: 700; line-height: 1; margin: 0; width: 44px; }
 .step-t { font-size: 28px; line-height: 1.4; color: var(--body); margin: 0; }
 
-.callout { border-left: 6px solid var(--gold); background: #142336; padding: 22px 28px; border-radius: 0 12px 12px 0; }
+.callout { border-left: 6px solid var(--gold); background: #161617; padding: 22px 28px; border-radius: 0 12px 12px 0; }
 .callout-t { font-size: 28px; line-height: 1.4; color: var(--body); margin: 0; }
 
 .legend-blue { color: #7FB2F0; font-weight: 600; }

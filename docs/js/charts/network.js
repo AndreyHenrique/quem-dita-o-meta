@@ -34,7 +34,7 @@ export function network(el, { champions, onSelect }) {
     nodes.forEach(n => (n.r = r(n.presence)));
 
     linkSel = gLinks.selectAll("line").data(links, d => d.a * 1000 + d.b).join("line")
-      .attr("stroke", "#5a6d80").attr("stroke-linecap", "round")
+      .attr("stroke", "#5e5e64").attr("stroke-linecap", "round")
       .attr("stroke-width", d => wScale(d.n));
 
     nodeSel = gNodes.selectAll("g.node").data(nodes, d => d.c).join(enter => {
@@ -98,14 +98,14 @@ export function network(el, { champions, onSelect }) {
   function highlight(c, hover = false) {
     if (!nodeSel) return;
     if (c == null) {
-      linkSel.attr("stroke", "#5a6d80").attr("stroke-opacity", 0.55);
+      linkSel.attr("stroke", "#5e5e64").attr("stroke-opacity", 0.55);
       nodeSel.attr("opacity", 1);
       nodeSel.select("circle.halo").attr("stroke", null);
       return;
     }
     const nb = new Set([c]);
     linkSel.each(l => { if (l.source.c === c) nb.add(l.target.c); if (l.target.c === c) nb.add(l.source.c); });
-    linkSel.attr("stroke", l => (l.source.c === c || l.target.c === c) ? C.gold : "#5a6d80")
+    linkSel.attr("stroke", l => (l.source.c === c || l.target.c === c) ? C.gold : "#5e5e64")
       .attr("stroke-opacity", l => (l.source.c === c || l.target.c === c) ? 0.95 : 0.08);
     nodeSel.attr("opacity", d => nb.has(d.c) ? 1 : 0.25);
     nodeSel.select("circle.halo").attr("stroke", d => d.c === c ? C.text : null).attr("stroke-width", 2);
