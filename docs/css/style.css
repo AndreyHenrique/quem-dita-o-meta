@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
-  --bg: #050505;
-  --bg-2: #0a0a0a;
+  --bg: #070707;            /* mesmo preto dos slides */
+  --bg-2: #0c0c0d;
   --surface: #0f0f10;          /* superfície dos gráficos (paleta validada contra ela) */
   --surface-2: #18181a;
   --line: #262628;             /* grade e eixos: um passo acima da superfície */
@@ -35,13 +35,13 @@ a { color: var(--gold); }
 
 /* ---------- Hero ---------- */
 .hero {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
   background:
-    radial-gradient(1200px 500px at 70% -10%, rgba(57, 135, 229, .07), transparent 60%),
-    radial-gradient(900px 400px at 10% 0%, rgba(200, 170, 110, .08), transparent 60%),
-    linear-gradient(180deg, #0d0d0e, var(--bg));
-  border-bottom: 1px solid var(--gold-2);
-  padding: 64px 0 40px;
+    radial-gradient(900px 420px at 75% 15%, rgba(200, 170, 110, .10), transparent 65%),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
 }
+.hero-inner { padding-top: 64px; padding-bottom: 64px; }
 .kicker {
   color: #0ac8b9; letter-spacing: .28em; text-transform: uppercase; font-size: 12px; margin: 0 0 8px;
 }
@@ -67,7 +67,7 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); }
 /* ---------- Filtros ---------- */
 .filters {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(5, 5, 5, .92);
+  background: rgba(7, 7, 7, .92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -200,3 +200,90 @@ tr.row.sel td { background: #232325; color: var(--text); }
 /* Tabela de jogadores: nomes de times longos são cortados com reticências */
 #p-table td:nth-child(2) { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
 #p-table th, #p-table td { padding: 6px 6px; }
+
+
+/* =====================================================================
+   História em scrollytelling
+   Cada .scrolly tem um gráfico fixo (.graphic, sticky) e passos (.step)
+   que rolam ao lado; o passo que cruza o meio da tela atualiza o gráfico.
+   ===================================================================== */
+.scroll-cue {
+  display: inline-flex; gap: 8px; align-items: center; margin-top: 40px;
+  color: var(--gold); text-decoration: none; font-size: 15px; letter-spacing: .04em;
+}
+.scroll-cue span { display: inline-block; animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .1s linear; }
+
+.story { position: relative; }
+.ch-head { padding-top: 18vh; padding-bottom: 4vh; }
+.ch-head h2 { font-size: clamp(30px, 4.4vw, 54px); max-width: 900px; }
+.interlude { padding: 12vh 0 4vh; }
+.interlude .prose { margin-bottom: 20px; }
+.interlude a { color: var(--gold); }
+
+.scrolly {
+  display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); column-gap: 56px;
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+}
+.scrolly .graphic {
+  grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 0;
+  height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; min-width: 0;
+}
+.scrolly .steps { grid-column: 1; grid-row: 1; padding: 35vh 0 45vh; position: relative; z-index: 1; }
+.step { min-height: 80vh; display: flex; align-items: center; }
+.step:first-child { min-height: 55vh; align-items: flex-start; }
+.step .box {
+  background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--line-strong);
+  border-radius: 0 10px 10px 0; padding: 18px 20px; font-size: 18px; line-height: 1.6; color: var(--text-2);
+  opacity: .35; transition: opacity .35s ease, border-color .35s ease;
+}
+.step.is-active .box { opacity: 1; border-left-color: var(--gold); }
+.step .box p { margin: 0; }
+.step .box p + p { margin-top: 12px; }
+.step .box b { color: var(--text); font-weight: 600; }
+.step .box .small { font-size: 15px; color: var(--text-3); }
+
+.g-head { margin-bottom: 8px; min-height: 52px; }
+.g-kicker { margin: 0 0 2px; color: var(--text-3); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.g-title { margin: 0; font-size: 20px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 10px; }
+.g-title img { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); }
+.g-chart { height: min(66vh, 580px); position: relative; }
+.g-chart svg { display: block; overflow: visible; }
+.g-legend { min-height: 22px; }
+
+.ann { fill: var(--text); font-size: 13px; font-weight: 600; }
+.ann.muted { fill: var(--text-3); font-weight: 400; }
+.ann-line { stroke: var(--text-3); stroke-width: 1; fill: none; }
+.big-ann { fill: var(--gold); font-size: 40px; font-weight: 700; font-family: Inter, sans-serif; }
+
+.epilogue { border-bottom: 0; padding-top: 18vh; }
+.sub-h { margin: 40px 0 0; font-size: 18px; color: var(--text); }
+.discoveries { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+.discovery { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.discovery .num { font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+.discovery p { margin: 6px 0 0; color: var(--text-2); font-size: 14px; }
+
+.explorer { border-top: 1px solid var(--gold-2); margin-top: 8vh; }
+.explorer-head { padding-top: 56px; padding-bottom: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none; }
+  .step .box { transition: none; }
+}
+
+/* Celular: o gráfico fica fixo no topo e os passos passam por cima dele. */
+@media (max-width: 860px) {
+  .scrolly { grid-template-columns: minmax(0, 1fr); padding: 0 16px; }
+  .scrolly .graphic { grid-column: 1; justify-content: flex-start; padding-top: 14px; }
+  .g-head { min-height: 0; }
+  .g-title { font-size: 17px; }
+  .g-chart { height: 44vh; }
+  .scrolly .steps { grid-column: 1; padding: 64vh 0 45vh; pointer-events: none; }
+  .step, .step:first-child { min-height: 100vh; align-items: flex-start; }
+  .step .box { pointer-events: auto; background: rgba(12, 12, 13, .97); font-size: 16px; opacity: .9; }
+  .step.is-active .box { opacity: 1; }
+  .ch-head { padding-top: 12vh; }
+}

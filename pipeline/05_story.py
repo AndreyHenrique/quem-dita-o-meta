@@ -6,7 +6,7 @@ Calcula as descobertas que o site narra além das hipóteses (que vêm de 04_ins
   objectives  taxa de vitória de quem conquista primeiro cada objetivo
   comeback20  viradas estando 5 mil de ouro atrás aos 20 minutos
   signature   campeões que o CBLOL escolhe mais/menos que LCK e LPL
-  adoption    atraso de adoção de cada campeão (CBLOL x LCK) e um exemplo por patch
+  sync        campeões cuja presença sobe e cai junto no CBLOL e na LCK
 """
 from __future__ import annotations
 
@@ -169,7 +169,11 @@ def signature(players: pd.DataFrame, top: int = 5, floor: float = 0.06) -> dict:
                       "asia": int(dom[dom["grp"].isin(["LCK", "LPL"])]["gameid"].nunique())}}
 
 
-def adoption(teams: pd.DataFrame, players: pd.DataFrame) -> dict:
+def sync(teams: pd.DataFrame, players: pd.DataFrame) -> dict:
+    """Exemplos de campeões cuja presença sobe e cai junto no CBLOL e na LCK (o meta é sincronizado).
+
+    A distribuição do atraso de adoção (corrigida, só patches em comum) vem de 04_insights.py.
+    """
     picks = players.pivot_table(index=["gameid", "side"], columns="position", values="champion", aggfunc="first").reset_index()
     bans = []
     for y in (2025, 2026):
@@ -179,32 +183,38 @@ def adoption(teams: pd.DataFrame, players: pd.DataFrame) -> dict:
     draft = teams.merge(picks, on=["gameid", "side"]).merge(pd.concat(bans), on=["gameid", "side"], how="left")
     pres, games = ins.presence_table(draft)
     patches = sorted(draft["patch"].unique(), key=ins.patch_key)
-    pidx = {p: i for i, p in enumerate(patches)}
-    ok = games[games >= ins.MIN_PATCH_GAMES]
-    hot = pres[(pres["presence"] >= 0.30) & pres.set_index(["grp", "patch"]).index.isin(ok.index)]
-    first = hot.assign(i=hot["patch"].map(pidx)).groupby(["grp", "champ"])["i"].min().unstack(0)
-    both = first[["CBLOL", "LCK"]].dropna()
-    lags = [{"champ": c, "cblol": patches[int(r.CBLOL)], "lck": patches[int(r.LCK)], "lag": int(r.CBLOL - r.LCK)}
-            for c, r in both.iterrows()]
+    n_of = pres.set_index(["grp", "champ", "patch"])["n"]
 
-    # Exemplo: o campeão com atraso >= 1 e maior pico de presença no CBLOL (média móvel de 3 patches).
-    def series(grp, champ):
+    def series(grp: str, champ: str) -> list:
         g = games.xs(grp, level="grp") if grp in games.index.get_level_values("grp") else pd.Series(dtype=float)
-        n = pres[(pres["grp"] == grp) & (pres["champ"] == champ)].set_index("patch")["n"]
         out = []
         for i, p in enumerate(patches):
             win = patches[max(0, i - 1): i + 2]
             gg = sum(int(g.get(q, 0)) for q in win)
-            nn = sum(int(n.get(q, 0)) for q in win)
-            out.append({"patch": p, "v": nn / gg if gg >= ins.MIN_PATCH_GAMES and int(g.get(p, 0)) > 0 else None})
+            nn = sum(int(n_of.get((grp, champ, q), 0)) for q in win)
+            ok = gg >= ins.MIN_PATCH_GAMES and int(g.get(p, 0)) > 0
+            out.append(round(nn / gg, 4) if ok else None)
         return out
 
-    cand = [d for d in lags if 1 <= d["lag"] <= 3]
-    peak = {d["champ"]: max((s["v"] or 0) for s in series("CBLOL", d["champ"])) for d in cand}
-    examples = sorted(cand, key=lambda d: -peak[d["champ"]])[:3]
-    ex = [{"champ": d["champ"], "lag": d["lag"], "cblol": series("CBLOL", d["champ"]),
-           "lck": series("LCK", d["champ"])} for d in examples]
-    return {"vs": "LCK", "lags": lags, "examples": ex, "patches": patches}
+    champs = pres[pres["grp"].isin(["CBLOL", "LCK"])].groupby("champ")["presence"].max()
+    champs = champs[champs >= 0.5].index
+    scored = []
+    for c in champs:
+        a, b = np.array(series("CBLOL", c), dtype=float), np.array(series("LCK", c), dtype=float)
+        m = ~np.isnan(a) & ~np.isnan(b)
+        if m.sum() < 12:
+            continue
+        # Campeão presente no período quase todo nas duas ligas: um lançamento no meio da série (0% e depois um pico)
+        # daria correlação alta sem mostrar sincronia de verdade.
+        if min((a[m] >= 0.03).mean(), (b[m] >= 0.03).mean()) < 0.7:
+            continue
+        r = float(np.corrcoef(a[m], b[m])[0, 1])
+        swing = float(np.nanmax(a) - np.nanmin(a))
+        scored.append((c, r, swing))
+    best = sorted(scored, key=lambda s: -(s[1] * s[2]))[:3]
+    ex = [{"champ": c, "r": r, "cblol": series("CBLOL", c), "lck": series("LCK", c), "lpl": series("LPL", c)}
+          for c, r, _ in best]
+    return {"patches": patches, "examples": ex}
 
 
 def main() -> None:
@@ -212,7 +222,7 @@ def main() -> None:
     players = pd.read_parquet(PROC / "players.parquet")
     T = team_rows()
     out = {"history": history(), "pace": pace(T), "objectives": objectives(T), "comeback20": comeback20(T),
-           "signature": signature(players), "adoption": adoption(teams, players)}
+           "signature": signature(players), "sync": sync(teams, players)}
     (OUT / "story.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     h = out["history"]
@@ -231,10 +241,7 @@ def main() -> None:
     print("Viradas -5k@20:", {g: (x["k"], x["n"]) for g, x in c["by_league"].items()}, "p=", round(c["p_cblol_vs_rest"], 4))
     print("Assinatura +:", [(d["champ"], round(d["cblol"], 3), round(d["asia"], 3)) for d in out["signature"]["more"]])
     print("Assinatura -:", [(d["champ"], round(d["cblol"], 3), round(d["asia"], 3)) for d in out["signature"]["less"]])
-    a = out["adoption"]
-    lags = pd.Series([d["lag"] for d in a["lags"]])
-    print("Adoção vs LCK:", len(lags), "campeões; distribuição", lags.value_counts().sort_index().to_dict())
-    print("Exemplos:", [(e["champ"], e["lag"]) for e in a["examples"]])
+    print("Sincronia (CBLOL x LCK):", [(e["champ"], round(e["r"], 2)) for e in out["sync"]["examples"]])
 
 
 if __name__ == "__main__":

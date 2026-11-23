@@ -11,15 +11,134 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
+  <header class="hero" id="topo">
+    <div class="wrap hero-inner">
       <p class="kicker">Projeto final · Visualização de Dados · UFC 2026.2</p>
       <h1>Quem dita o meta?</h1>
-      <p class="lede">O CBLOL e o cenário competitivo de <em>League of Legends</em> visto pelos dados: as partidas profissionais de 2025 e 2026 das seis principais ligas e dos torneios internacionais.</p>
-      <div class="tiles" id="tiles"></div>
+      <p class="lede">O CBLOL e o cenário competitivo de <em>League of Legends</em> visto pelos dados: treze anos de torneios internacionais e as 5.579 partidas profissionais de 2025 e 2026.</p>
       <p class="byline">Andrey Henrique de Abreu Carneiro · Célio Renan Pereira Costa Araújo</p>
+      <a class="scroll-cue" href="#prologo">Role para começar <span aria-hidden="true">↓</span></a>
     </div>
   </header>
+
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <article class="story" id="historia">
+    <!-- ============ PRÓLOGO ============ -->
+    <section class="scrolly" id="prologo" data-chart="prologo" aria-label="Prólogo">
+      <div class="graphic">
+        <div class="g-head"><p class="g-kicker">CBLOL × LCK e LPL, 2014–2026</p><h3 class="g-title">Cada quadrado é um jogo</h3></div>
+        <div class="g-chart"></div>
+        <div class="legend g-legend"></div>
+      </div>
+      <div class="steps">
+        <div class="step" id="passo-p1" data-step="p1"><div class="box"><p>Desde 2014, times do CBLOL enfrentaram equipes da Coreia (LCK) e da China (LPL) <b><span data-k="asiaGames"></span> vezes</b> em Mundiais, MSIs, First Stand e Esports World Cup.</p></div></div>
+        <div class="step" id="passo-p2" data-step="p2"><div class="box"><p>Venceram <b>uma</b>: INTZ contra a EDward Gaming, no Mundial de 2016.</p></div></div>
+        <div class="step" id="passo-p3" data-step="p3"><div class="box"><p>Em 2025 e 2026 foram <b><span data-k="asiaRecent"></span> jogos e <span data-k="asiaRecent"></span> derrotas</b>.</p><p>Por que essa distância? Seguimos as partidas profissionais para descobrir quem dita o meta e onde o Brasil perde o jogo.</p></div></div>
+      </div>
+    </section>
+
+    <section class="interlude">
+      <div class="wrap">
+        <p class="prose">A base: os arquivos públicos do <a href="https://oracleselixir.com/tools/downloads">Oracle&#39;s Elixir</a>, com cada partida profissional registrada por jogador e por time. Para o meta, a partida e os jogadores, usamos as seis principais ligas e os torneios internacionais de 2025 e 2026; para o histórico, todos os internacionais desde 2014.</p>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 1 ============ -->
+    <header class="ch-head wrap">
+      <p class="chapter-n">Capítulo 1</p>
+      <h2>Treze anos atrás da Ásia</h2>
+    </header>
+    <section class="scrolly" data-chart="regioes" aria-label="Capítulo 1: desempenho internacional">
+      <div class="graphic">
+        <div class="g-head"><p class="g-kicker">Torneios internacionais, 2014–2026</p><h3 class="g-title"></h3></div>
+        <div class="g-chart"></div>
+        <div class="legend g-legend"></div>
+      </div>
+      <div class="steps">
+        <div class="step" id="passo-r1" data-step="r1"><div class="box"><p>Em <span data-k="intlGames"></span> jogos internacionais entre regiões diferentes, a <b>LCK</b> venceu <span data-k="lckRate"></span> e a <b>LPL</b>, <span data-k="lplRate"></span>. São as duas regiões que dominam o cenário.</p></div></div>
+        <div class="step" id="passo-r2" data-step="r2"><div class="box"><p>O <b>CBLOL</b> venceu <b><span data-k="cblolRate"></span></b>: <span data-k="cblolRank"></span>º lugar entre <span data-k="regions"></span> regiões, à frente só de Japão, Oceania e América Latina.</p></div></div>
+        <div class="step" id="passo-r3" data-step="r3"><div class="box"><p>Ano a ano, o Brasil <b>nunca passou de 50%</b>. O melhor ano foi <span data-k="bestYear"></span>, com <span data-k="bestRate"></span>. A LCK nunca ficou abaixo de 50%.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 2 ============ -->
+    <header class="ch-head wrap">
+      <p class="chapter-n">Capítulo 2</p>
+      <h2>Quem dita o meta? O patch.</h2>
+    </header>
+    <section class="scrolly" data-chart="meta" aria-label="Capítulo 2: o meta">
+      <div class="graphic">
+        <div class="g-head"><p class="g-kicker"></p><h3 class="g-title"></h3></div>
+        <div class="g-chart"></div>
+        <div class="legend g-legend"></div>
+      </div>
+      <div class="steps">
+        <div class="step" id="passo-s1" data-step="s1"><div class="box"><p>Uma explicação comum: o Brasil copia o meta da Ásia e chega atrasado. Veja <b><span data-k="sync0"></span></b>: a presença no draft sobe e cai <b>junto</b> no CBLOL e na LCK, patch a patch (correlação de <span data-k="sync0r"></span>).</p></div></div>
+        <div class="step" id="passo-s2" data-step="s2"><div class="box"><p>O mesmo acontece com <b><span data-k="sync1"></span></b> (<span data-k="sync1r"></span>) e <b><span data-k="sync2"></span></b> (<span data-k="sync2r"></span>).</p></div></div>
+        <div class="step" id="passo-s3" data-step="s3"><div class="box"><p>Campeão a campeão, o CBLOL adota as novidades <b>no mesmo ritmo</b> que a Ásia: em relação à LCK, <span data-k="adLater"></span> chegam depois, <span data-k="adSame"></span> no mesmo patch e <span data-k="adEarlier"></span> antes.</p><p class="small">Sobra um sinal fraco: em <span data-k="pairedShare"></span> dos patches, o meta brasileiro lembra mais o da LCK do patch anterior. Com a LPL, nem isso. (H1)</p></div></div>
+        <div class="step" id="passo-s4" data-step="s4"><div class="box"><p>O Brasil tem até sotaque próprio. O <b>Aatrox</b> aparece em <span data-k="aatroxCb"></span> das partidas do CBLOL e em <span data-k="aatroxAs"></span> das da LCK e LPL. Já o Azir é bem menos jogado aqui.</p><p>Quem dita o meta é o <b>patch</b>: as ligas mudam juntas. A diferença está em como cada uma joga.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 3 ============ -->
+    <header class="ch-head wrap">
+      <p class="chapter-n">Capítulo 3</p>
+      <h2>O mito do CBLOL caótico</h2>
+    </header>
+    <section class="scrolly" data-chart="caos" aria-label="Capítulo 3: a partida">
+      <div class="graphic">
+        <div class="g-head"><p class="g-kicker">Ligas domésticas, 2025–2026 · ponto = valor, traço = IC de 95%</p><h3 class="g-title"></h3></div>
+        <div class="g-chart"></div>
+        <div class="legend g-legend"></div>
+      </div>
+      <div class="steps">
+        <div class="step" id="passo-c1" data-step="c1"><div class="box"><p>Dizem que o CBLOL é caótico, cheio de lutas. Os dados dizem o contrário: são <b><span data-k="kpmCb"></span> abates por minuto</b>, menos que na LCK (<span data-k="kpmLck"></span>) e na LPL (<span data-k="kpmLpl"></span>).</p></div></div>
+        <div class="step" id="passo-c2" data-step="c2"><div class="box"><p>Virar o jogo também não é mais comum aqui. Quem está 1.500 de ouro atrás aos 15 minutos vence <b><span data-k="cbCb"></span></b> no CBLOL, <span data-k="cbLck"></span> na LCK e <span data-k="cbLpl"></span> na LPL. A liga das viradas é a LEC. (H2, refutada)</p></div></div>
+        <div class="step" id="passo-c3" data-step="c3"><div class="box"><p>O que muda é o fim do jogo: no CBLOL, quem mata o primeiro <b>Barão</b> vence <b><span data-k="baronCb"></span></b> das vezes, a maior taxa entre as seis ligas.</p></div></div>
+        <div class="step" id="passo-c4" data-step="c4"><div class="box"><p>E o lado do mapa pesa em todo lugar: o <b>lado azul</b> vence <span data-k="blueCb"></span> no CBLOL e <span data-k="blueAll"></span> das <span data-k="games"></span> partidas analisadas.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPÍTULO 4 ============ -->
+    <header class="ch-head wrap">
+      <p class="chapter-n">Capítulo 4</p>
+      <h2>A diferença começa cedo</h2>
+    </header>
+    <section class="scrolly" data-chart="cedo" aria-label="Capítulo 4: os jogadores">
+      <div class="graphic">
+        <div class="g-head"><p class="g-kicker">Jogadores de times do CBLOL nos internacionais, 2025–2026</p><h3 class="g-title">Diferença de ouro aos 15 min para o oponente direto</h3></div>
+        <div class="g-chart"></div>
+        <div class="legend g-legend"></div>
+      </div>
+      <div class="steps">
+        <div class="step" id="passo-e1" data-step="e1"><div class="box"><p>Se não é o meta nem o estilo, onde o Brasil perde? Nos internacionais, contra qualquer adversário, os jogadores dos times do CBLOL chegam aos 15 minutos com <b><span data-k="gdAll"></span> de ouro</b> em relação ao oponente direto.</p></div></div>
+        <div class="step" id="passo-e2" data-step="e2"><div class="box"><p>Contra LCK e LPL, o buraco é de <b><span data-k="gdAsia"></span> por jogador</b>, em todas as posições. Nesses <span data-k="asiaRecent"></span> jogos, nenhuma vitória.</p></div></div>
+        <div class="step" id="passo-e3" data-step="e3"><div class="box"><p>O dano por minuto também é menor (<span data-k="dpm"></span> do dos adversários), mas isso é consequência de estar atrás. A diferença começa nos primeiros 15 minutos. (H3, confirmada com ressalvas: a amostra é pequena.)</p></div></div>
+      </div>
+    </section>
+
+    <!-- ============ EPÍLOGO ============ -->
+    <section class="chapter epilogue" id="conclusoes">
+      <div class="wrap">
+        <p class="chapter-n">Epílogo</p>
+        <h2>O que os dados responderam</h2>
+        <div class="verdicts" id="verdicts"></div>
+        <h3 class="sub-h">E o que descobrimos no caminho</h3>
+        <div class="discoveries" id="discoveries"></div>
+        <a class="scroll-cue" href="#explorar">Explore você mesmo <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </article>
+
+  <!-- ============ EXPLORADOR ============ -->
+  <div class="explorer" id="explorar">
+    <header class="wrap explorer-head">
+      <p class="chapter-n">Explorador</p>
+      <h2>Explore você mesmo</h2>
+      <p class="prose">As visões abaixo são coordenadas: os filtros da barra valem para todas, e clicar em um campeão destaca o mesmo campeão em cada gráfico.</p>
+    </header>
 
   <!-- Barra de filtros globais: tudo abaixo dela responde a estes controles -->
   <nav class="filters" id="filters" aria-label="Filtros globais">
@@ -232,15 +351,8 @@
       </div>
     </section>
 
-    <!-- ============ 4. CONCLUSÕES ============ -->
-    <section class="chapter" id="conclusoes">
-      <div class="wrap">
-        <p class="chapter-n">4</p>
-        <h2>O que os dados responderam</h2>
-        <div class="verdicts" id="verdicts"></div>
-      </div>
-    </section>
   </main>
+  </div>
 
   <footer class="wrap foot">
     <p><strong>Dados:</strong> <a href="https://oracleselixir.com/tools/downloads">Oracle's Elixir</a> (Tim Sevenhuysen), partidas de <span id="data-range"></span>; ícones e classes do <a href="https://developer.riotgames.com/docs/lol#data-dragon">Data Dragon</a> (Riot Games). Em 2025 o CBLOL disputou a LTA Sul (com duas equipes latino-americanas) e a LCS disputou a LTA Norte; os playoffs cruzados da LTA foram atribuídos à região de cada equipe. A LPL de 2025 tem cobertura parcial: entra nas estatísticas de draft, mas não nas de ouro aos 15 min.</p>
@@ -249,5 +361,6 @@
 
   <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/story.js"></script>
 </body>
 </html>
