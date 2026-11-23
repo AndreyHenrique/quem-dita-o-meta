@@ -92,17 +92,36 @@ def h1(teams_draft: pd.DataFrame) -> dict:
             if sims:
                 by_lag[lag] = {"r": float(np.mean(sims)), "n": len(sims)}
         best = max(by_lag, key=lambda k: by_lag[k]["r"])
-        res[other] = {"by_lag": by_lag, "best_lag": best}
+        # Teste pareado: nos patches em que existem CBLOL[p], liga[p] e liga[p-1], o CBLOL se parece mais
+        # com a liga do patch anterior do que com a do mesmo patch?
+        r_same, r_prev = [], []
+        for i, p in enumerate(patches[1:], start=1):
+            a, b0, b1 = vec("CBLOL", p), vec(other, p), vec(other, patches[i - 1])
+            if a is None or b0 is None or b1 is None:
+                continue
+            r_same.append(np.corrcoef(a, b0)[0, 1]); r_prev.append(np.corrcoef(a, b1)[0, 1])
+        r_same, r_prev = np.array(r_same), np.array(r_prev)
+        paired = {"n": int(len(r_same)), "r_same": float(r_same.mean()), "r_prev": float(r_prev.mean()),
+                  "share_prev_better": float((r_prev > r_same).mean()),
+                  "wilcoxon_p": float(stats.wilcoxon(r_prev - r_same).pvalue) if len(r_same) >= 6 else None}
+        res[other] = {"by_lag": by_lag, "best_lag": best, "paired": paired}
 
-    # Atraso de adoção: primeiro patch em que o campeão passa de 30% de presença.
+    # Atraso de adoção: primeiro patch em que o campeão passa de 30% de presença, contando só os patches
+    # que as DUAS ligas jogaram (com >= MIN_PATCH_GAMES jogos). Sem isso, um patch que só a outra liga jogou
+    # (ex.: 15.01, antes de o CBLOL começar) vira um "atraso" falso. Campeões que já estavam acima de 30%
+    # nas duas ligas no primeiro patch em comum ficam de fora: não dá para saber quem adotou antes.
     THR = 0.30
     adopt = {}
-    hot = pres[(pres["presence"] >= THR) & pres.set_index(["grp", "patch"]).index.isin(ok.index)]
-    first = hot.assign(i=hot["patch"].map(pidx)).groupby(["grp", "champ"])["i"].min().unstack(0)
     for other in ["LCK", "LPL", "LEC", "LCS", "LCP"]:
+        common = [p for p in patches if ("CBLOL", p) in ok.index and (other, p) in ok.index]
+        cidx = {p: i for i, p in enumerate(common)}
+        hot = pres[(pres["presence"] >= THR) & pres["patch"].isin(common) & pres["grp"].isin(["CBLOL", other])]
+        first = hot.assign(i=hot["patch"].map(cidx)).groupby(["grp", "champ"])["i"].min().unstack(0)
         both = first[["CBLOL", other]].dropna()
+        both = both[(both["CBLOL"] > 0) | (both[other] > 0)]
         d = (both["CBLOL"] - both[other])
         adopt[other] = {
+            "common_patches": len(common),
             "champions": int(len(d)),
             "median_lag": float(d.median()) if len(d) else None,
             "mean_lag": float(d.mean()) if len(d) else None,
@@ -224,7 +243,7 @@ def main() -> None:
     print("H1 — melhor defasagem (similaridade do meta CBLOL[p] x liga[p-lag]):")
     for k, v in out["h1"]["lag_similarity"].items():
         r = {lag: round(x["r"], 3) for lag, x in v["by_lag"].items()}
-        print(f"  {k}: best_lag={v['best_lag']}  {r}")
+        print(f"  {k}: best_lag={v['best_lag']}  {r}  pareado={v['paired']}")
     print("H1 — adoção (>=30% presença):")
     for k, v in out["h1"]["adoption"].items():
         print(f"  {k}: {v}")

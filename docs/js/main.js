@@ -250,12 +250,12 @@ function renderAdoption() {
   const data = ["LCK", "LPL", "LEC", "LCS", "LCP"].map(l => ({ league: l, ...ad[l], strong: l === "LCK" || l === "LPL" }));
   adop.render({ data });
   legend($("adoption-legend"), adop.keys.map(k => ({ type: "sw", color: k.color, label: k.label })));
-  const lck = ad.LCK, lpl = ad.LPL, lagL = insights.h1.lag_similarity.LCK;
+  const lck = ad.LCK, lpl = ad.LPL, pl = insights.h1.lag_similarity.LCK.paired, pp = insights.h1.lag_similarity.LPL.paired;
   const s = document.createElement("strong");
-  s.textContent = `O CBLOL adota os campeões da moda cerca de 1 patch depois da LCK e da LPL.`;
+  s.textContent = `Campeão a campeão, o CBLOL não adota mais tarde que a Ásia.`;
   $("h1-finding").replaceChildren(s, document.createTextNode(
-    ` ${fmtPct(lck.share_cblol_later)} dos campeões chegaram depois ao CBLOL que à LCK (p = ${fmtNum(lck.wilcoxon_p, 2)}) e ${fmtPct(lpl.share_cblol_later)} depois que à LPL (p = ${fmtNum(lpl.wilcoxon_p, 2)}). ` +
-    `O meta do CBLOL no patch p se parece mais com o da LCK no patch p−1 (r = ${fmtNum(lagL.by_lag["1"].r, 3)}) do que no mesmo patch (r = ${fmtNum(lagL.by_lag["0"].r, 3)}). Em relação à LEC e à LCS não há atraso.`));
+    ` Contando só os patches que as duas ligas jogaram, ${fmtPct(lck.share_cblol_later)} dos campeões chegaram depois ao CBLOL que à LCK, ${fmtPct(lck.share_same_patch)} no mesmo patch e ${fmtPct(lck.share_cblol_earlier)} antes (p = ${fmtNum(lck.wilcoxon_p, 2)}); com a LPL, o quadro é o mesmo (p = ${fmtNum(lpl.wilcoxon_p, 2)}). ` +
+    `O sinal de atraso aparece só no meta como um todo: em ${fmtPct(pl.share_prev_better)} dos patches, o CBLOL se parece mais com a LCK do patch anterior (r = ${fmtNum(pl.r_prev, 3)}) do que com a do mesmo patch (r = ${fmtNum(pl.r_same, 3)}; p = ${fmtNum(pl.wilcoxon_p, 2)}). Com a LPL, não (p = ${fmtNum(pp.wilcoxon_p, 2)}).`));
 }
 
 // ------------------------------------------------------------------ Jogadores
@@ -339,8 +339,8 @@ function renderH3() {
 function renderVerdicts() {
   const ad = insights.h1.adoption, h2 = insights.h2.by_league, b = insights.blue, h = insights.h3;
   const items = [
-    { tag: "part", t: "Parcialmente confirmada", h: "H1 · O meta chega com atraso",
-      p: `O CBLOL adota os campeões ~1 patch depois da LCK (${fmtPct(ad.LCK.share_cblol_later)} dos casos) e da LPL (${fmtPct(ad.LPL.share_cblol_later)}). Em relação ao Ocidente (LEC, LCS) não há atraso: o Brasil acompanha a Ásia, mas não fica atrás do resto.` },
+    { tag: "part", t: "Sinal fraco", h: "H1 · O meta chega com atraso",
+      p: `Campeão a campeão, não há atraso: o CBLOL adota junto com LCK e LPL (${fmtPct(ad.LCK.share_cblol_later)} depois, ${fmtPct(ad.LCK.share_cblol_earlier)} antes da LCK). Só o meta como um todo lembra o da LCK do patch anterior (em ${fmtPct(insights.h1.lag_similarity.LCK.paired.share_prev_better)} dos patches); com a LPL, nem isso.` },
     { tag: "no", t: "Refutada", h: "H2 · Mais viradas no CBLOL",
       p: `Quem perde por 1.500 de ouro aos 15 vira ${fmtPct(h2.CBLOL.comeback_rate)} das vezes no CBLOL, contra ${fmtPct(h2.LCK.comeback_rate)} na LCK e ${fmtPct(h2.LPL.comeback_rate)} na LPL. A liga das viradas é a LEC (${fmtPct(h2.LEC.comeback_rate)}).` },
     { tag: "yes", t: "Confirmada", h: "Lado azul tem vantagem",

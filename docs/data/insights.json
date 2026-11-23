@@ -32,7 +32,14 @@
       "n": 16
      }
     },
-    "best_lag": 1
+    "best_lag": 1,
+    "paired": {
+     "n": 19,
+     "r_same": 0.8256750763883859,
+     "r_prev": 0.8500833262142408,
+     "share_prev_better": 0.6842105263157895,
+     "wilcoxon_p": 0.0180816650390625
+    }
    },
    "LPL": {
     "by_lag": {
@@ -65,7 +72,14 @@
       "n": 15
      }
     },
-    "best_lag": 0
+    "best_lag": 0,
+    "paired": {
+     "n": 17,
+     "r_same": 0.8374315739775504,
+     "r_prev": 0.8520529669979048,
+     "share_prev_better": 0.47058823529411764,
+     "wilcoxon_p": 0.4873809814453125
+    }
    },
    "LEC": {
     "by_lag": {
@@ -98,7 +112,14 @@
       "n": 14
      }
     },
-    "best_lag": 0
+    "best_lag": 0,
+    "paired": {
+     "n": 18,
+     "r_same": 0.8201660725109444,
+     "r_prev": 0.8022786042534453,
+     "share_prev_better": 0.16666666666666666,
+     "wilcoxon_p": 0.02367401123046875
+    }
    },
    "LCS": {
     "by_lag": {
@@ -131,7 +152,14 @@
       "n": 16
      }
     },
-    "best_lag": 0
+    "best_lag": 0,
+    "paired": {
+     "n": 19,
+     "r_same": 0.8129250285576681,
+     "r_prev": 0.8229309215034654,
+     "share_prev_better": 0.5789473684210527,
+     "wilcoxon_p": 0.6507492065429688
+    }
    },
    "LCP": {
     "by_lag": {
@@ -164,54 +192,66 @@
       "n": 12
      }
     },
-    "best_lag": 0
+    "best_lag": 0,
+    "paired": {
+     "n": 14,
+     "r_same": 0.8212809860443583,
+     "r_prev": 0.8328097744898325,
+     "share_prev_better": 0.5,
+     "wilcoxon_p": 0.625732421875
+    }
    }
   },
   "adoption": {
    "LCK": {
-    "champions": 74,
-    "median_lag": 1.0,
-    "mean_lag": 0.7702702702702703,
-    "share_cblol_later": 0.6081081081081081,
-    "share_same_patch": 0.17567567567567569,
-    "share_cblol_earlier": 0.21621621621621623,
-    "wilcoxon_p": 0.04133855780378878
+    "common_patches": 23,
+    "champions": 53,
+    "median_lag": 0.0,
+    "mean_lag": 0.24528301886792453,
+    "share_cblol_later": 0.3584905660377358,
+    "share_same_patch": 0.2830188679245283,
+    "share_cblol_earlier": 0.3584905660377358,
+    "wilcoxon_p": 0.93147135432082
    },
    "LPL": {
-    "champions": 74,
-    "median_lag": 1.0,
-    "mean_lag": 0.9594594594594594,
-    "share_cblol_later": 0.6351351351351351,
-    "share_same_patch": 0.13513513513513514,
-    "share_cblol_earlier": 0.22972972972972974,
-    "wilcoxon_p": 0.019882261226749423
+    "common_patches": 21,
+    "champions": 53,
+    "median_lag": 0.0,
+    "mean_lag": -0.1320754716981132,
+    "share_cblol_later": 0.39622641509433965,
+    "share_same_patch": 0.22641509433962265,
+    "share_cblol_earlier": 0.37735849056603776,
+    "wilcoxon_p": 0.918327135634172
    },
    "LEC": {
-    "champions": 75,
-    "median_lag": 0.0,
-    "mean_lag": 0.16,
-    "share_cblol_later": 0.48,
-    "share_same_patch": 0.18666666666666668,
-    "share_cblol_earlier": 0.3333333333333333,
-    "wilcoxon_p": 0.6750250248714942
+    "common_patches": 22,
+    "champions": 54,
+    "median_lag": -0.5,
+    "mean_lag": -0.14814814814814814,
+    "share_cblol_later": 0.2777777777777778,
+    "share_same_patch": 0.2222222222222222,
+    "share_cblol_earlier": 0.5,
+    "wilcoxon_p": 0.44957058001364203
    },
    "LCS": {
-    "champions": 74,
+    "common_patches": 25,
+    "champions": 49,
     "median_lag": 0.0,
-    "mean_lag": 0.47297297297297297,
-    "share_cblol_later": 0.2972972972972973,
-    "share_same_patch": 0.4864864864864865,
-    "share_cblol_earlier": 0.21621621621621623,
-    "wilcoxon_p": 0.7199871621851344
+    "mean_lag": 0.673469387755102,
+    "share_cblol_later": 0.4489795918367347,
+    "share_same_patch": 0.2653061224489796,
+    "share_cblol_earlier": 0.2857142857142857,
+    "wilcoxon_p": 0.5706635903334245
    },
    "LCP": {
-    "champions": 75,
-    "median_lag": 1.0,
-    "mean_lag": 0.29333333333333333,
-    "share_cblol_later": 0.56,
-    "share_same_patch": 0.18666666666666668,
-    "share_cblol_earlier": 0.25333333333333335,
-    "wilcoxon_p": 0.15919651516907207
+    "common_patches": 20,
+    "champions": 49,
+    "median_lag": 0.0,
+    "mean_lag": -0.14285714285714285,
+    "share_cblol_later": 0.30612244897959184,
+    "share_same_patch": 0.32653061224489793,
+    "share_cblol_earlier": 0.3673469387755102,
+    "wilcoxon_p": 0.5842762389220297
    }
   },
   "threshold": 0.3,
