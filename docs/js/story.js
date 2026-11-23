@@ -391,7 +391,7 @@ function caos(f) {
   };
 }
 
-// ------------------------------------------------------------------ Capítulo 4: Δ ouro aos 15 por posição
+// ------------------------------------------------------------------ Capítulo 4: diferença de ouro aos 15 min por posição
 function cedo(f) {
   const all = new Map(h3.CBLOL_vs_all.by_position.map(d => [d.position, d]));
   const asia = new Map(h3.CBLOL_vs_LCK_LPL.by_position.map(d => [d.position, d]));
@@ -423,7 +423,7 @@ function cedo(f) {
       .transition(t).attr("d", d => hbarPath(x(0), on(d) ? x(d.v) : x(0), yi(d.k), yi.bandwidth())).attr("opacity", d => (on(d) ? 1 : 0));
     bars.select("text").attr("y", d => yi(d.k) + yi.bandwidth() / 2).attr("dominant-baseline", "middle").attr("text-anchor", "end")
       .text(d => fmtSigned(d.v)).transition(t).attr("x", d => x(d.v) - 6).attr("opacity", d => (on(d) ? 1 : 0));
-    tipOn(bars, d => ({ title: `${POS_NAME[d.p]} · ${d.label}`, rows: [{ label: "Δ ouro aos 15 min", value: fmtSigned(d.v) }] }));
+    tipOn(bars, d => ({ title: `${POS_NAME[d.p]} · ${d.label}`, rows: [{ label: "Diferença de ouro aos 15 min", value: fmtSigned(d.v) }] }));
     const bigTxt = { e1: [fmtSigned(h3.CBLOL_vs_all.gd15_mean_player), "de ouro por jogador, contra todos"],
       e2: [fmtSigned(h3.CBLOL_vs_LCK_LPL.gd15_mean_player), `contra LCK e LPL · 0 vitórias em ${h3.CBLOL_vs_LCK_LPL.games}`],
       e3: [fmtPct(h3.dpm_ratio), "do dano por minuto dos adversários"] }[step];
