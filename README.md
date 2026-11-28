@@ -13,7 +13,7 @@ Equipe: Andrey Henrique de Abreu Carneiro (555740) e Célio Renan Pereira Costa 
 | Site interativo | https://quem-dita-o-meta.vercel.app |
 | Código-fonte | este repositório: `pipeline/` (Python) e `docs/` (D3.js) |
 | Apresentação final (PDF) | [entrega/apresentacao.pdf](entrega/apresentacao.pdf) |
-| Capturas de tela do site | [entrega/screenshots/](entrega/screenshots/) |
+| Capturas de tela do site | [entrega/screenshots.pdf](entrega/screenshots.pdf), com legendas; imagens soltas em [entrega/screenshots/](entrega/screenshots/) |
 | Roteiro da apresentação (15 min) | [slides/final/roteiro.md](slides/final/roteiro.md) |
 
 ## Divisão do trabalho
@@ -21,6 +21,16 @@ Equipe: Andrey Henrique de Abreu Carneiro (555740) e Célio Renan Pereira Costa 
 - **Andrey e Célio:** o pipeline inicial em Python, do download dos dados aos testes das hipóteses.
 - **Célio:** a preparação dos dados.
 - **Andrey:** o storytelling final, a história em scrollytelling que abre o site.
+
+## Como rodar o site
+
+Não há etapa de build: os dados já processados estão em `docs/data`. Na raiz do repositório:
+
+```bash
+python3 -m http.server
+```
+
+Abra http://localhost:8000; a página leva ao site, que fica em `docs/`. É preciso internet, porque o D3, as fontes e os ícones dos campeões vêm de CDNs. Para refazer os dados a partir dos CSVs, veja [Como reproduzir os dados](#como-reproduzir-os-dados).
 
 ## O problema e as perguntas
 
@@ -82,6 +92,7 @@ pipeline/            # Python: download, limpeza, agregações e testes estatís
   03_build.py        # limpeza 2025-2026 + JSONs do explorador (docs/data)
   04_insights.py     # H1, H2, lado azul, H3 -> docs/data/insights.json
   05_story.py        # descobertas da história (inclui o histórico 2014-2026) -> docs/data/story.json
+index.html           # leva ao site quando se roda python3 -m http.server na raiz
 docs/                # site estático (GitHub Pages serve esta pasta)
   index.html, css/style.css
   js/store.js        # seleção compartilhada entre a história e o explorador
@@ -94,7 +105,7 @@ slides/final/        # apresentação final (15 min): slides, imagens, roteiro e
 entrega/             # apresentacao.pdf e capturas do site final
 ```
 
-## Como reproduzir
+## Como reproduzir os dados
 
 ```bash
 pip install -r requirements.txt

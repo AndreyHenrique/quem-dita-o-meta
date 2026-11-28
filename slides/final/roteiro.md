@@ -1,65 +1,78 @@
-# Roteiro da apresentação final: Quem dita o meta? (15 min)
+# Roteiro da apresentação final: Quem dita o meta?
 
 - Slides: https://claude.ai/artifact/TgMmzvBabNtcJydtZVnVaM (as falas estão nas notas do apresentador)
 - PDF: [entrega/apresentacao.pdf](../../entrega/apresentacao.pdf)
 - Site: https://quem-dita-o-meta.vercel.app
 
-O plano soma **14 min 45 s**, com 7 min 20 s para Andrey e 7 min 25 s para Célio. Ele considera que os 15 minutos **não incluem as perguntas**. A divisão das falas é uma proposta: troquem como preferirem, mantendo os tempos.
+A apresentação é **online** e precisa durar **de 10 a 15 minutos**. O plano soma **13 min 05 s**, com 6 min 30 s para Andrey e 6 min 35 s para Célio. Isso deixa cerca de 2 minutos de folga para atrasos da chamada. A divisão das falas é uma proposta: troquem como preferirem, mantendo os tempos.
+
+## Apresentação online
+
+- **Uma pessoa compartilha a tela do começo ao fim** (sugestão: Andrey). Abram os slides e o site em abas da mesma janela do navegador e compartilhem a janela inteira, para alternar sem parar o compartilhamento.
+- **Na parte do Célio na demonstração, Célio fala e Andrey clica**, seguindo os passos numerados do slide 10. Ensaiem essa troca. Se preferirem, Célio passa a compartilhar a tela no slide 10; isso custa uns 10 segundos.
+- Para ver as notas enquanto compartilha, usem um segundo monitor ou deixem este roteiro aberto em outro aparelho.
+- Zoom do navegador em 100%, janela maximizada, outras abas e notificações fechadas.
+- Microfone e câmera testados antes; quem não está falando fica no mudo.
+- **Plano B:** se a internet de quem compartilha cair, o outro continua com o PDF e as [capturas](../../entrega/screenshots.pdf). Os dois devem ter esses arquivos abertos.
 
 ## Antes de apresentar
 
-- [ ] Confirmar se os 15 minutos incluem as perguntas. O plano supõe que não; se incluírem, o roteiro precisa ser encurtado (os cortes abaixo somam só 1 minuto).
-- [ ] Abrir o site numa aba, no topo, com zoom de 100% e a janela maximizada. Recarregar com Ctrl+F5.
+- [ ] Ensaiar pelo menos duas vezes com cronômetro, numa chamada de verdade, com compartilhamento de tela.
+- [ ] Antes de começar, abrir o site, rolar até o fim uma vez para carregar os ícones e voltar ao topo com Ctrl+F5.
 - [ ] Se aparecer a barra “Filtros ativos”, clicar em “Limpar tudo”.
-- [ ] Fazer a demonstração inteira uma vez no computador da apresentação, com o mouse.
-- [ ] Ter internet: o D3, as fontes e os ícones vêm da rede. Sem internet, usar as capturas de [entrega/screenshots](../../entrega/screenshots/) e o PDF.
-- [ ] Ensaiar pelo menos duas vezes com cronômetro, olhando os pontos de controle.
+- [ ] Ter internet: o D3, as fontes e os ícones vêm da rede.
 - [ ] Cada um estudar todos os slides, inclusive os do colega, para responder às perguntas.
 
 ## Pontos de controle
 
 | Quando o relógio marcar | Devem estar começando |
 | --- | --- |
-| 3:00 | Escolha de cada forma (slide 6) |
-| 5:40 | Demonstração (slide 10) |
-| 8:40 | Q1 (slide 11) |
-| 12:45 | Aprendizados (slide 16) |
-| 14:45 | Fim |
+| 2:50 | Escolha de cada forma (slide 6) |
+| 5:05 | Demonstração (slide 10) |
+| 7:45 | Q1 (slide 11) |
+| 11:15 | Dificuldades (slide 16) |
+| 13:05 | Fim |
 
 **Atrasados em mais de 30 s:** cortem, nesta ordem:
-1. passos 9 e 10 da demonstração (cerca de 40 s);
-2. a frase sobre a Syndra e o Azir no slide 13 (cerca de 8 s);
-3. a segunda frase da fala sobre cores no slide 8 (cerca de 12 s).
+1. passos 9 e 10 da demonstração (cerca de 35 s);
+2. a frase sobre o primeiro Barão, no slide 14 (cerca de 10 s);
+3. a frase sobre o dano menor, no slide 15 (cerca de 5 s).
 
-**Adiantados em mais de 30 s:** acrescentem à demonstração, depois do passo 10:
+**Abaixo de 11 min no ensaio:** falem mais devagar e acrescentem à demonstração, depois do passo 10:
 - Extra A (cerca de 40 s): no filtro **Time**, escolher a paiN Gaming. “A linha do tempo, a rede, as barras e os jogadores passam a mostrar só a paiN.” Depois, “Limpar tudo”.
 - Extra B (cerca de 30 s): rolar até “Como as visualizações foram escolhidas”, no fim do site. “Esta tabela, que está no próprio site, justifica cada gráfico.”
 
-Terminar antes do tempo também pode custar pontos. Se o ensaio ficar abaixo de 14 min, falem mais devagar na demonstração e nas hipóteses e usem os extras.
+Menos de 10 minutos também perde pontos.
+
+## Envio pelo Google Sala de Aula (só um de vocês)
+
+- [ ] Link do repositório: https://github.com/AndreyHenrique/quem-dita-o-meta
+- [ ] Apresentação em PDF: [entrega/apresentacao.pdf](../../entrega/apresentacao.pdf)
+- [ ] Capturas de tela: [entrega/screenshots.pdf](../../entrega/screenshots.pdf) (as imagens soltas estão em [entrega/screenshots](../../entrega/screenshots/))
 
 ## Divisão e tempo
 
 | # | Slide | Quem | Início | Duração |
 | --- | --- | --- | --- | --- |
 | 1 | Capa | Andrey | 0:00 | 15 s |
-| 2 | O problema | Andrey | 0:15 | 40 s |
-| 3 | Seis perguntas | Andrey | 0:55 | 40 s |
-| 4 | Os dados | Célio | 1:35 | 50 s |
-| 5 | A solução | Célio | 2:25 | 35 s |
-| 6 | Escolha de cada forma | Célio | 3:00 | 55 s |
-| 7 | Os dois gráficos especiais | Célio | 3:55 | 45 s |
-| 8 | Cores | Célio | 4:40 | 25 s |
-| 9 | Visões coordenadas | Andrey | 5:05 | 35 s |
-| 10 | Demonstração ao vivo | Andrey e Célio | 5:40 | 3 min |
-| 11 | Q1 · distância | Célio | 8:40 | 40 s |
-| 12 | H1 · atraso do meta | Andrey | 9:20 | 1 min |
-| 13 | Q3 · sotaque | Andrey | 10:20 | 35 s |
-| 14 | H2 e Q5 | Célio | 10:55 | 1 min |
-| 15 | H3 · começa cedo | Andrey | 11:55 | 50 s |
-| 16 | Aprendizados e limitações | Célio | 12:45 | 45 s |
-| 17 | Como trabalhamos | Andrey | 13:30 | 30 s |
-| 18 | Conclusões | Andrey | 14:00 | 35 s |
-| 19 | Obrigado | Andrey | 14:35 | 10 s |
+| 2 | O problema | Andrey | 0:15 | 35 s |
+| 3 | Seis perguntas | Andrey | 0:50 | 35 s |
+| 4 | Os dados | Célio | 1:25 | 50 s |
+| 5 | A solução e as tecnologias | Célio | 2:15 | 35 s |
+| 6 | Escolha de cada forma | Célio | 2:50 | 45 s |
+| 7 | Os dois gráficos especiais | Célio | 3:35 | 40 s |
+| 8 | Cores | Célio | 4:15 | 20 s |
+| 9 | Visões coordenadas | Andrey | 4:35 | 30 s |
+| 10 | Demonstração ao vivo | Andrey e Célio | 5:05 | 2 min 40 s |
+| 11 | Q1 · distância | Célio | 7:45 | 35 s |
+| 12 | H1 · atraso do meta | Andrey | 8:20 | 50 s |
+| 13 | Q3 · sotaque | Andrey | 9:10 | 30 s |
+| 14 | H2 e Q5 | Célio | 9:40 | 50 s |
+| 15 | H3 · começa cedo | Andrey | 10:30 | 45 s |
+| 16 | Dificuldades e lições aprendidas | Célio | 11:15 | 40 s |
+| 17 | Divisão do trabalho | Andrey | 11:55 | 30 s |
+| 18 | Conclusões | Andrey | 12:25 | 30 s |
+| 19 | Obrigado | Andrey | 12:55 | 10 s |
 
 ## Falas
 
@@ -67,92 +80,92 @@ Terminar antes do tempo também pode custar pontos. Se o ensaio ficar abaixo de 
 
 Olá! Somos Andrey e Célio, e este é o “Quem dita o meta?”. Comparamos o CBLOL, o campeonato brasileiro de League of Legends, com as ligas mais fortes do mundo.
 
-### 2. O problema · Andrey · 0:15 · 40 s
+### 2. O problema · Andrey · 0:15 · 35 s
 
-Em volta do CBLOL circulam ideias fortes: que o Brasil copia o meta da Ásia com atraso, que aqui os jogos são mais caóticos e que a distância para o topo é grande. Para quem não joga: o meta é o conjunto de campeões que vale a pena escolher em cada momento, e ele muda a cada patch, a atualização do jogo. As tabelas de classificação não dizem se essas ideias são verdade, nem onde o Brasil fica para trás. Foi esse o nosso problema.
+Em volta do CBLOL circulam ideias fortes: que o Brasil copia o meta da Ásia com atraso, que aqui os jogos são mais caóticos e que a distância para o topo é grande. O meta é o conjunto de campeões que vale a pena escolher em cada momento, e ele muda a cada patch, a atualização do jogo. As tabelas de classificação não dizem se essas ideias são verdade, nem onde o Brasil fica para trás.
 
-### 3. Seis perguntas · Andrey · 0:55 · 40 s
+### 3. Seis perguntas · Andrey · 0:50 · 35 s
 
-Transformamos o problema em seis perguntas. Primeiro, quão longe o CBLOL está das regiões de topo desde 2014. Segundo, se ele copia o meta asiático com atraso, a nossa H1. Terceiro, que campeões e duplas formam o meta de cada liga. Quarto, se o CBLOL tem mais lutas e mais viradas, a H2. Quinto, se o lado do mapa dá vantagem. E sexto, a H3: onde os brasileiros perdem para a Ásia. No site, cada gráfico está marcado com a pergunta que ajuda a responder.
+Transformamos isso em seis perguntas: quão longe o CBLOL está do topo desde 2014; se ele copia o meta asiático com atraso, a nossa H1; que campeões e duplas formam o meta; se o CBLOL tem mais lutas e mais viradas, a H2; se o lado do mapa dá vantagem; e, na H3, onde os brasileiros perdem para a Ásia. No site, cada gráfico traz a pergunta que ajuda a responder.
 
-### 4. Os dados · Célio · 1:35 · 50 s
+### 4. Os dados · Célio · 1:25 · 50 s
 
-Os dados vêm do Oracle’s Elixir, que publica um arquivo por ano com doze linhas por partida: dez jogadores e dois times. Para o meta, a partida e os jogadores, usamos 5.579 partidas de 2025 e 2026, das seis ligas principais e dos internacionais. Para o histórico, 2.095 jogos internacionais entre regiões diferentes desde 2014. A limpeza teve decisões importantes: a LTA Sul de 2025 virou CBLOL e a LTA Norte virou LCS; a LPL de 2025 não tem dados de ouro, então entra só no draft; e a região de cada time é a da liga em que ele mais jogou no ano, com alguns casos preenchidos à mão.
+Os dados vêm do Oracle’s Elixir, que publica gratuitamente um arquivo CSV por ano com as partidas profissionais. Baixamos por script os treze arquivos, de 2014 a 2026: são 858 megabytes e 1,2 milhão de linhas, com doze linhas por partida e 165 colunas, entre categorias, números e datas. Os ícones dos campeões vêm do Data Dragon, da Riot. Em Python, filtramos as seis ligas principais e os internacionais, limpamos os nomes das ligas, atribuímos a região de cada time e geramos os arquivos JSON que o site lê. De 2025 e 2026, ficamos com 5.579 partidas.
 
-### 5. A solução · Célio · 2:25 · 35 s
+### 5. A solução e as tecnologias · Célio · 2:15 · 35 s
 
-A solução tem duas partes, as duas em D3. A primeira é uma história em scrollytelling: um prólogo e quatro capítulos, com um gráfico fixo que muda enquanto o texto rola. Ela apresenta as respostas. A segunda é um explorador com três perspectivas, o meta, a partida e os jogadores, para quem quer investigar por conta própria. São dezoito gráficos ao todo, e todos conversam entre si.
+A solução tem duas partes. A primeira é uma história em scrollytelling: um prólogo e quatro capítulos, com um gráfico que muda enquanto o texto rola. A segunda é um explorador com três perspectivas: o meta, a partida e os jogadores. São dezoito gráficos, todos conectados. Usamos Python para os dados e D3, com HTML, CSS e JavaScript, para o site, publicado na Vercel e no GitHub Pages.
 
-### 6. Escolha de cada forma · Célio · 3:00 · 55 s
+### 6. Escolha de cada forma · Célio · 2:50 · 45 s
 
-Escolhemos cada forma pelo tipo de pergunta, com dois princípios. Efetividade: o que precisa ser comparado com precisão vai em posição e comprimento. Expressividade: cada canal só codifica o que o dado realmente tem. Para comparar magnitudes, barras, partindo do zero. Para tendência no tempo, linhas, com o tracejado como segundo canal além da cor. Para a relação entre pick e vitória, dispersão. Quando há incerteza, um ponto com intervalo de confiança; como é um ponto, o eixo pode começar acima de zero sem distorcer, o que uma barra não permitiria. Também usamos halteres, para a distância entre dois valores, e um quadrado por jogo no prólogo, porque a amostra é pequena.
+Escolhemos cada forma pela pergunta, com dois princípios. Efetividade: o que precisa ser comparado com precisão vai em posição e comprimento. Expressividade: cada canal só codifica o que o dado tem. Barras para magnitudes, partindo do zero; linhas para tendências no tempo; dispersão para pick e vitória. Quando há incerteza, um ponto com intervalo de confiança, que permite um eixo que não começa no zero. E, no prólogo, um quadrado por jogo, porque são só trinta jogos.
 
-### 7. Os dois gráficos especiais · Célio · 3:55 · 45 s
+### 7. Os dois gráficos especiais · Célio · 3:35 · 40 s
 
-Os dois gráficos especiais vêm do formato dos dados. Duplas de campeões são relações, um dado de rede. Na rede de força, cada nó é um campeão, o tamanho é a presença, a espessura da aresta é quantas vezes a dupla jogou junto, e o anel mostra a taxa de vitória. A posição não é lida como valor; ela só aproxima quem joga junto. Já cada jogador tem oito métricas. Um radar usaria área e ângulo e não compararia dezenas de jogadores. Nas coordenadas paralelas, cada eixo é um percentil na posição, e dá para filtrar arrastando.
+Os dois gráficos especiais vêm do formato dos dados. Duplas de campeões são relações, então usamos uma rede de força: o tamanho é a presença, a espessura é quantas vezes a dupla jogou junto e o anel é a taxa de vitória. Cada jogador tem oito métricas; um radar usaria área e ângulo e não compararia dezenas de jogadores. Nas coordenadas paralelas, cada eixo é um percentil na posição, e dá para filtrar arrastando.
 
-### 8. Cores · Célio · 4:40 · 25 s
+### 8. Cores · Célio · 4:15 · 20 s
 
-Cada cor tem um papel fixo: azul é a liga em foco, laranja é a comparada ou a Ásia, cinza é contexto, dourado é destaque e branco é o item escolhido. O par azul e laranja passou no teste para daltonismo e no contraste, e a escala vermelho e azul só aparece na taxa de vitória.
+Cada cor tem um papel fixo: azul é a liga em foco, laranja a comparada, cinza o contexto, dourado o destaque e branco o item escolhido. O par azul e laranja passou no teste para daltonismo.
 
-### 9. Visões coordenadas · Andrey · 5:05 · 35 s
+### 9. Visões coordenadas · Andrey · 4:35 · 30 s
 
-O ponto central é a coordenação: todo gráfico também é um filtro. Aqui, um clique na LEC dentro da história destaca a LEC e faz o explorador passar a comparar o CBLOL com ela. Dá para clicar em campeões, ligas, posições, anos e jogadores, ou arrastar sobre o tempo, a faixa de ouro e os eixos. Uma barra no pé da tela mostra os filtros ativos e permite desfazer. Vamos ver isso ao vivo.
+O ponto central é a coordenação: todo gráfico também é um filtro. Um clique na LEC dentro da história faz o explorador passar a comparar o CBLOL com ela. Dá para clicar em campeões, ligas, posições, anos e jogadores, ou arrastar sobre o tempo, o ouro e os eixos. Uma barra mostra os filtros ativos. Vamos ver ao vivo.
 
-### 10. Demonstração ao vivo · Andrey e Célio · 5:40 · 3 min
+### 10. Demonstração ao vivo · Andrey e Célio · 5:05 · 2 min 40 s
 
-As aspas são a fala; o resto é o que fazer na tela.
+As aspas são a fala; o resto é o que fazer na tela. Quem compartilha a tela faz os cliques.
 
 
-**ANDREY (1 min 30 s)**
+**ANDREY (1 min 20 s)**
 
-1. Prólogo. “Cada quadrado é um jogo. Desde 2014, em trinta jogos contra coreanos e chineses, o Brasil venceu um.”
-2. Capítulo 1, nas barras, clicar em LEC. “Clico na LEC: ela é destacada, e a barra de filtros avisa que o site agora compara com ela.”
+1. Prólogo. “Cada quadrado é um jogo: em trinta jogos contra coreanos e chineses desde 2014, o Brasil venceu um.”
+2. Capítulo 1, nas barras, clicar em LEC. “Clico na LEC: ela é destacada, e a barra de filtros avisa que o site compara com ela.”
 3. Rolar um passo. “No gráfico ano a ano, a linha da LEC entra junto.”
-4. Clicar em “Limpar tudo”. No fim do capítulo 2, clicar no Aatrox. “Este é o sotaque brasileiro. Clico no Aatrox.”
-5. Clicar em “ver no explorador”. “O explorador já chega filtrado. Célio continua.”
+4. Clicar em “Limpar tudo”. No fim do capítulo 2, clicar no Aatrox. “No sotaque brasileiro, clico no Aatrox.”
+5. Clicar em “ver no explorador”. “O explorador já chega filtrado.”
 
-**CÉLIO (1 min 30 s)**
+**CÉLIO (1 min 20 s)**
 
 6. Seção O meta. “A rede destaca as duplas do Aatrox; nas barras, as mais frequentes são com Alistar e Ryze.”
-7. Adoção. “Nos patches que as ligas jogaram em comum, o Aatrox passou de 30% de presença no CBLOL, mas não na LCK, na LPL, na LCS nem na LCP. Em relação à LEC, chegou ao CBLOL dois patches depois.”
+7. Adoção. “Nos patches em comum, o Aatrox passou de 30% de presença no CBLOL, mas não na LCK, na LPL, na LCS nem na LCP; em relação à LEC, chegou ao CBLOL dois patches depois.”
 8. Remover o Aatrox no ✕. Na curva de ouro, arrastar da ponta esquerda até −2.000. “Ficam só as 212 partidas em que o time estava 2 mil atrás, e a rede, a dispersão e as barras se refazem.”
-9. Limpar tudo. Nos jogadores, arrastar o topo do eixo “Dif. ouro 15 min”. “Sobram os atiradores que mais abrem vantagem, e o gráfico logo abaixo mostra o que eles jogam, como Ezreal.”
+9. Limpar tudo. Nos jogadores, arrastar o topo do eixo “Dif. ouro 15 min”. “Sobram os atiradores que mais abrem vantagem, e o gráfico logo abaixo mostra o que eles jogam.”
 10. Clicar na barra do Ezreal e depois em “Limpar tudo”. “Um clique filtra o resto do site, e um botão desfaz.”
 
-### 11. Q1 · distância · Célio · 8:40 · 40 s
+### 11. Q1 · distância · Célio · 7:45 · 35 s
 
-Voltando às perguntas. A primeira: a distância é grande e antiga. Nos jogos contra outras regiões desde 2014, o CBLOL venceu 32,6%, o nono lugar entre doze; a Coreia venceu 70%. Contra coreanos e chineses, foi uma vitória em trinta jogos: a INTZ sobre a EDward Gaming, no Mundial de 2016. Em 2025 e 2026, nenhuma em catorze. E o Brasil nunca passou de 50% num ano; o melhor foi 2017, com 47%.
+Voltando às perguntas. A primeira: a distância é grande e antiga. Nos jogos contra outras regiões desde 2014, o CBLOL venceu 32,6%, o nono lugar entre doze; a Coreia venceu 70%. Contra coreanos e chineses, foi uma vitória em trinta jogos: a INTZ sobre a EDward Gaming, no Mundial de 2016. Em 2025 e 2026, nenhuma em catorze. E o Brasil nunca passou de 50% num ano.
 
-### 12. H1 · atraso do meta · Andrey · 9:20 · 1 min
+### 12. H1 · atraso do meta · Andrey · 8:20 · 50 s
 
-A segunda pergunta é a H1: o Brasil copia o meta com atraso? Nossa primeira análise dizia que sim, um patch depois. Só que era um erro nosso: o CBLOL não joga alguns patches, como o 15.01, e isso criava um atraso falso. Comparando só os patches que as duas ligas jogaram, o atraso mediano é zero. Em relação à LCK, 36% dos campeões chegam depois ao CBLOL, 28% no mesmo patch e 36% antes, sem diferença estatística, e com a LPL o quadro é parecido. Adotar, aqui, é chegar a 30% de presença no draft. Sobra um sinal fraco: em 68% dos patches, o meta brasileiro se parece mais com o da LCK do patch anterior do que com o do mesmo patch. Com a LPL, nem isso. Por isso marcamos a H1 como sinal fraco.
+Na H1: o Brasil copia o meta com atraso? Nossa primeira análise dizia que sim, um patch depois. Era um erro nosso: o CBLOL não joga alguns patches, como o 15.01, e isso criava um atraso falso. Adotar, aqui, é chegar a 30% de presença no draft. Comparando só os patches que as duas ligas jogaram, o atraso mediano é zero: em relação à LCK, 36% dos campeões chegam depois, 28% no mesmo patch e 36% antes. Sobra um sinal fraco: em 68% dos patches, o meta brasileiro lembra mais o da LCK do patch anterior. Com a LPL, nem isso.
 
-### 13. Q3 · sotaque · Andrey · 10:20 · 35 s
+### 13. Q3 · sotaque · Andrey · 9:10 · 30 s
 
-Sobre a terceira pergunta: o meta sobe e cai junto. A presença da Gwen no CBLOL e na LCK tem correlação de 0,92. Mas o Brasil tem sotaque. O Aatrox aparece em 14% das partidas do CBLOL, contra 6% na Coreia e na China, 2,4 vezes mais. A Syndra aparece quase o dobro, e o Azir, bem menos. Ou seja, quem dita o meta é o patch, mas cada liga escolhe com o seu jeito.
+Na terceira pergunta, o meta sobe e cai junto: a presença da Gwen no CBLOL e na LCK tem correlação de 0,92. Mas o Brasil tem sotaque: o Aatrox aparece em 14% das partidas do CBLOL, contra 6% na Coreia e na China. Quem dita o meta é o patch, mas cada liga escolhe do seu jeito.
 
-### 14. H2 e Q5 · Célio · 10:55 · 1 min
+### 14. H2 e Q5 · Célio · 9:40 · 50 s
 
-A quarta pergunta é a H2, o mito do CBLOL caótico. Sobre as lutas, os dados mostram o contrário: são 0,86 abate por minuto, menos que os 0,91 da LCK e os 0,92 da LPL, uma diferença significativa. E virar o jogo não é mais comum: quem está 1.500 de ouro atrás aos 15 minutos vence 16% no CBLOL, 17% na LCK e 15% na LPL, sem diferença estatística. A liga das viradas é a europeia, com 22%. Por isso a H2 foi refutada. O que muda no Brasil é o fim do jogo: quem faz o primeiro Barão, o principal objetivo do mapa, vence 89% das vezes, contra 85% nas outras ligas. E a quinta pergunta: o lado azul tem vantagem de verdade. Venceu 54,3% das 5.579 partidas, em todas as ligas.
+A H2 é o mito do CBLOL caótico. Os dados mostram o contrário: são 0,86 abate por minuto, menos que os 0,91 da LCK e os 0,92 da LPL, uma diferença significativa. E virar o jogo não é mais comum: quem está 1.500 de ouro atrás aos 15 minutos vence 16% no CBLOL, 17% na LCK e 15% na LPL. A H2 foi refutada. O que muda é o fim do jogo: quem faz o primeiro Barão vence 89% no Brasil, contra 85% nas outras ligas. E o lado azul vence 54,3% das partidas, em todas as ligas.
 
-### 15. H3 · começa cedo · Andrey · 11:55 · 50 s
+### 15. H3 · começa cedo · Andrey · 10:30 · 45 s
 
-A última é a H3: onde o Brasil perde? Aqui tivemos que mudar o teste. A diferença de ouro aos 15 minutos é medida contra o rival direto, então entre ligas domésticas ela não diz nada. Comparamos só nos internacionais. Contra times da LCK e da LPL, os jogadores brasileiros chegam aos 15 minutos com 595 de ouro a menos cada, em todas as posições, mais na selva, no meio e no atirador, e perderam os 14 jogos. O dano também é menor, mas isso é consequência de estar atrás. Confirmamos com ressalvas, porque a amostra é pequena.
+Na H3: onde o Brasil perde? Tivemos que mudar o teste: a diferença de ouro aos 15 minutos é medida contra o rival direto, então só os jogos internacionais comparam regiões. Contra a LCK e a LPL, os brasileiros chegam aos 15 minutos com 595 de ouro a menos cada, em todas as posições, mais na selva, no meio e no atirador, e perderam os 14 jogos. O dano também é menor, mas por estarem atrás. Confirmada com ressalvas: a amostra é pequena.
 
-### 16. Aprendizados e limitações · Célio · 12:45 · 45 s
+### 16. Dificuldades e lições aprendidas · Célio · 11:15 · 40 s
 
-O que aprendemos. Primeiro, o calendário pode inventar um resultado, como na H1. Segundo, uma métrica só compara o que foi medido do mesmo jeito; por isso a H3 foi para os internacionais. Terceiro, visão coordenada precisa ser testada gráfico por gráfico: a seção de jogadores ignorava os filtros, e corrigimos. Na web, o arrasto travava a rolagem no celular, e o cache misturava versões antigas e novas. Entre as limitações: poucos jogos internacionais, a LPL de 2025 incompleta e correlações que não provam causa.
+As principais dificuldades viraram lições. O calendário inventou um atraso na H1, que só sumiu comparando os patches das duas ligas. A diferença de ouro só compara quem enfrentou o mesmo rival, por isso a H3 foi para os internacionais. A seção de jogadores ignorava os filtros, e corrigimos. No celular, o arrasto travava a rolagem, e o cache misturava versões do site. Limitações: poucos jogos internacionais, a LPL de 2025 incompleta e correlações que não provam causa.
 
-### 17. Como trabalhamos · Andrey · 13:30 · 30 s
+### 17. Divisão do trabalho · Andrey · 11:55 · 30 s
 
 Sobre a equipe: o pipeline inicial em Python, do download dos dados aos testes das hipóteses, fizemos juntos. Depois, o Célio ficou com a preparação dos dados, e eu, com o storytelling final, a história que abre o site. No checkpoint, em 23 de novembro, o site já estava no ar; até o dia 28, fechamos a história e a coordenação entre os gráficos.
 
-### 18. Conclusões · Andrey · 14:00 · 35 s
+### 18. Conclusões · Andrey · 12:25 · 30 s
 
 Para fechar: a H1 teve só um sinal fraco; a H2 foi refutada; a vantagem do lado azul se confirmou; e a H3 se confirmou com ressalvas. Respondendo ao título: quem dita o meta é o patch, e as ligas mudam juntas. Não encontramos um atraso claro no meta nem mais caos nas partidas. Nos internacionais, a diferença já aparece nos primeiros quinze minutos.
 
-### 19. Obrigado · Andrey · 14:35 · 10 s
+### 19. Obrigado · Andrey · 12:55 · 10 s
 
 O site está no ar para vocês explorarem. Obrigado! Ficamos à disposição para perguntas.
 
@@ -164,3 +177,4 @@ O site está no ar para vocês explorarem. Obrigado! Ficamos à disposição par
 - **Por que 30% de presença para marcar a adoção?** Foi o limite adotado para dizer que o campeão entrou no meta. Não testamos outros limites, e isso é uma limitação.
 - **Por que a H3 usa só os internacionais?** A diferença de ouro aos 15 minutos é medida contra o rival da própria partida. Dentro de uma liga, ela não compara a região com as outras.
 - **Por que a presença muda quando filtro um time, um lado ou o ouro?** Com esses filtros sobra um time por partida, e a presença conta só os picks e bans dele. O site avisa isso na legenda das barras.
+- **Quanto pesam os dados?** São 13 arquivos CSV de 2014 a 2026, com 858 MB e 1,2 milhão de linhas. O site lê só os JSON já agregados, em `docs/data`.
