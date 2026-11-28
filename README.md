@@ -4,7 +4,7 @@
 
 Equipe: Andrey Henrique de Abreu Carneiro (555740) e Célio Renan Pereira Costa Araújo (554118).
 
-**Site:** https://andreyhenrique.github.io/quem-dita-o-meta/
+**Site:** https://quem-dita-o-meta.vercel.app
 
 O site tem duas partes, ambas em D3.js:
 
