@@ -21,7 +21,8 @@ export function patchLines(el, { patches, H = 260, yLabel = "", yDomain = null, 
   const gBrush = svg.append("g").attr("class", "brush");
   let x;
   // Arrastar filtra todos os gráficos pelo intervalo de patches; a faixa clara mostra o intervalo atual.
-  const brush = d3.brushX().on("end", ev => {
+  // Sem arrasto por toque: no celular ele impediria rolar a página; o período se filtra pela linha do tempo.
+  const brush = d3.brushX().touchable(() => false).on("end", ev => {
     if (!ev.sourceEvent || !ev.selection) return;
     const [a, b] = ev.selection.map(px => Math.max(0, Math.min(patches.length - 1, Math.round((px - m.l) / x.step()))));
     gBrush.call(brush.move, null);
@@ -88,7 +89,7 @@ export function goldChart(el, { onBrush = null } = {}) {
   const gBrush = svg.append("g").attr("class", "brush");
   const LIM = 6000;
   let x;
-  const brush = d3.brushX().on("end", ev => {
+  const brush = d3.brushX().touchable(() => false).on("end", ev => {
     if (!ev.sourceEvent || !onBrush) return;
     if (!ev.selection) { onBrush(null); return; }
     const [a, b] = ev.selection.map(px => Math.max(-LIM, Math.min(LIM, Math.round(x.invert(px) / 500) * 500)));

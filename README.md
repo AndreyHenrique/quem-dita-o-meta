@@ -49,6 +49,8 @@ Os 18 gráficos (5 da história e 13 do explorador) servem de filtro e respondem
 | Barras de ouro por posição (história e H3) | clicar | posição dos jogadores |
 | Coordenadas paralelas | arrastar eixos, clicar | jogadores na tabela e no gráfico de campeões |
 
+No celular, o arrasto nos gráficos por patch e na curva de ouro fica desligado para não travar a rolagem; o período se filtra pela linha do tempo.
+
 O filtro de lado não se aplica à seção dos jogadores, porque os dados deles são somados por ano. O histórico anterior a 2025 existe só na história.
 
 ## Cores
