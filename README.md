@@ -4,7 +4,23 @@
 
 Equipe: Andrey Henrique de Abreu Carneiro (555740) e Célio Renan Pereira Costa Araújo (554118).
 
-**Site:** https://quem-dita-o-meta.vercel.app
+**Site:** https://quem-dita-o-meta.vercel.app (também no GitHub Pages: https://andreyhenrique.github.io/quem-dita-o-meta/)
+
+## Entrega
+
+| Material | Onde |
+|---|---|
+| Site interativo | https://quem-dita-o-meta.vercel.app |
+| Código-fonte | este repositório: `pipeline/` (Python) e `docs/` (D3.js) |
+| Apresentação final (PDF) | [entrega/apresentacao.pdf](entrega/apresentacao.pdf) |
+| Capturas de tela do site | [entrega/screenshots/](entrega/screenshots/) |
+| Roteiro da apresentação (15 min) | [slides/final/roteiro.md](slides/final/roteiro.md) |
+
+## Divisão do trabalho
+
+- **Andrey e Célio:** o pipeline inicial em Python, do download dos dados aos testes das hipóteses.
+- **Célio:** a preparação dos dados.
+- **Andrey:** o storytelling final, a história em scrollytelling que abre o site.
 
 ## O problema e as perguntas
 

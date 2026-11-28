@@ -8,7 +8,6 @@ O plano soma **14 min 45 s**, com 7 min 20 s para Andrey e 7 min 25 s para Céli
 
 ## Antes de apresentar
 
-- [ ] **Preencher o slide 17** (o que cada um fez e se houve testes com colegas) e completar a fala dele.
 - [ ] Confirmar se os 15 minutos incluem as perguntas. O plano supõe que não; se incluírem, o roteiro precisa ser encurtado (os cortes abaixo somam só 1 minuto).
 - [ ] Abrir o site numa aba, no topo, com zoom de 100% e a janela maximizada. Recarregar com Ctrl+F5.
 - [ ] Se aparecer a barra “Filtros ativos”, clicar em “Limpar tudo”.
@@ -115,10 +114,10 @@ As aspas são a fala; o resto é o que fazer na tela.
 
 **CÉLIO (1 min 30 s)**
 
-6. Seção O meta. “A rede destaca as duplas do Aatrox; nas barras, o parceiro mais frequente é o Alistar.”
-7. Adoção. “Só o CBLOL passou de 30% com o Aatrox na comparação com LCK, LPL, LCS e LCP; em relação à LEC, chegamos dois patches depois.”
+6. Seção O meta. “A rede destaca as duplas do Aatrox; nas barras, as mais frequentes são com Alistar e Ryze.”
+7. Adoção. “Nos patches que as ligas jogaram em comum, o Aatrox passou de 30% de presença no CBLOL, mas não na LCK, na LPL, na LCS nem na LCP. Em relação à LEC, chegou ao CBLOL dois patches depois.”
 8. Remover o Aatrox no ✕. Na curva de ouro, arrastar da ponta esquerda até −2.000. “Ficam só as 212 partidas em que o time estava 2 mil atrás, e a rede, a dispersão e as barras se refazem.”
-9. Limpar tudo. Nos jogadores, arrastar o topo do eixo “Dif. ouro 15 min”. “Sobram os atiradores que mais abrem vantagem, e o gráfico ao lado mostra o que eles jogam, como Ezreal.”
+9. Limpar tudo. Nos jogadores, arrastar o topo do eixo “Dif. ouro 15 min”. “Sobram os atiradores que mais abrem vantagem, e o gráfico logo abaixo mostra o que eles jogam, como Ezreal.”
 10. Clicar na barra do Ezreal e depois em “Limpar tudo”. “Um clique filtra o resto do site, e um botão desfaz.”
 
 ### 11. Q1 · distância · Célio · 8:40 · 40 s
@@ -147,7 +146,7 @@ O que aprendemos. Primeiro, o calendário pode inventar um resultado, como na H1
 
 ### 17. Como trabalhamos · Andrey · 13:30 · 30 s
 
-Sobre o trabalho em equipe: no checkpoint, em 23 de novembro, tínhamos os dados, as hipóteses testadas e a primeira versão do site no ar. Até o dia 28, fizemos a história em scrollytelling, a coordenação entre os gráficos e a revisão das cores e do celular. [Completar com quem fez o quê e com o resultado dos testes com colegas, conforme o slide preenchido.]
+Sobre a equipe: o pipeline inicial em Python, do download dos dados aos testes das hipóteses, fizemos juntos. Depois, o Célio ficou com a preparação dos dados, e eu, com o storytelling final, a história que abre o site. No checkpoint, em 23 de novembro, o site já estava no ar; até o dia 28, fechamos a história e a coordenação entre os gráficos.
 
 ### 18. Conclusões · Andrey · 14:00 · 35 s
 

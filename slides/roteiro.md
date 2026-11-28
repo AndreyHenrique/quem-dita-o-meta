@@ -5,7 +5,6 @@ Site: https://andreyhenrique.github.io/quem-dita-o-meta/ (local: `python -m http
 
 ## Antes de gravar
 
-- [ ] Enviar o `main` para o GitHub (`git push --force-with-lease origin main`) e esperar 1 a 2 minutos; sem isso, o site publicado ainda mostra a H1 antiga.
 - [ ] Plano B para a demonstração: o site local, com o `main` em uso.
 - [ ] Slides em modo apresentação, com as notas do apresentador visíveis.
 - [ ] Site aberto em outra aba, na seção "O meta", sem campeão selecionado.
