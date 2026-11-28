@@ -265,7 +265,9 @@ function updateChamp() {
     legend($("bars-legend"), [{ type: "sw", color: C.gold, label: "jogos juntos" }]);
   } else {
     $("bars-title").textContent = "Campeões mais presentes";
-    $("bars-sub").textContent = "Presença = picks + bans, em % das partidas do recorte.";
+    // Com time, lado ou ouro filtrados, sobra um time por partida: a presença conta só as escolhas dele.
+    const oneSide = state.team !== "" || state.side !== "all" || state.gold != null;
+    $("bars-sub").textContent = "Presença = picks + bans, em % das partidas do recorte." + (oneSide ? " Com este filtro, contam só os picks e bans do time que passa nele." : "");
     legend($("bars-legend"), [{ type: "sw", color: C.focus, label: "pick" }, { type: "sw", color: C.neutral, label: "ban" }]);
   }
   // Presença por patch: campeão escolhido ou o mais presente do recorte.
@@ -401,7 +403,7 @@ function renderAdoption() {
   adop.render({ data, keys });
   legend($("adoption-legend"), [
     ...keys.map(k => ({ type: "sw", color: k.color, label: k.label })),
-    ...(c != null ? [{ type: "sw", color: "transparent", label: `à direita: quando ${F} adotou ${CH[c].n}` }] : []),
+    ...(c != null ? [{ type: "sw", color: "transparent", label: `à direita: quando ${withArticle(focus)} adotou ${CH[c].n}` }] : []),
   ]);
   if (focus === CBLOL && isFull(state.range)) {
     const ad = insights.h1.adoption, lck = ad.LCK, lpl = ad.LPL;
@@ -464,7 +466,7 @@ function renderTable(f) {
   $("pc-count").textContent = `(${list.length})`;
   const parts = [];
   if (state.team !== "") parts.push(`time ${meta.teams[+state.team]}`);
-  if (state.champ != null && f.champActive) parts.push(`com ${CH[state.champ].n} entre os 3 campeões mais jogados`);
+  if (state.champ != null && f.champActive) parts.push(`campeão ${CH[state.champ].n} (entre os 3 mais jogados)`);
   $("pc-filters").textContent = state.champ != null && !f.champActive
     ? `Nenhum dos ${POS_PLURAL[state.pos]} no filtro tem ${CH[state.champ].n} entre os 3 mais jogados; o campeão não filtra esta seção.`
     : parts.length ? `Filtrado por ${parts.join(" e ")}.` : "";
