@@ -1,7 +1,11 @@
 // Carregamento e agregações feitas no navegador a partir dos JSONs pré-processados.
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm";
 
-export async function loadData() {
+let cached;
+/** Carrega os JSONs uma vez só; a história e o explorador compartilham o mesmo resultado. */
+export function loadData() { return (cached ||= load()); }
+
+async function load() {
   const [meta, games, players, insights] = await Promise.all([
     d3.json("data/meta.json"),
     d3.json("data/games.json"),
@@ -79,6 +83,53 @@ export function presenceByPatch(rows, league, champ, { side, team }, nPatches, m
     const n = w.reduce((s, j) => s + games[j].size, 0), k = w.reduce((s, j) => s + hit[j].size, 0);
     return { p: i, games: g.size, v: g.size > 0 && n >= minGames ? k / n : null };
   });
+}
+
+/**
+ * Quando a liga em foco adota cada campeão em relação a outra liga (mesma regra de pipeline/04_insights.py):
+ * adoção = primeiro patch com presença >= 30%, contando só os patches que as duas ligas jogaram (>= 8 jogos).
+ * Campeões já acima do limite nas duas no primeiro patch em comum ficam de fora.
+ * Calculado no navegador para responder ao intervalo de patches escolhido.
+ */
+export function adoptionBetween(table, focus, other, [p0, p1], thr = 0.3, minGames = 8) {
+  const a = table.get(focus), b = table.get(other);
+  const common = [];
+  for (let p = p0; p <= p1; p++) if (a && b && a.games[p] >= minGames && b.games[p] >= minGames) common.push(p);
+  const first = t => {
+    const m = new Map();
+    common.forEach((p, i) => { for (const [c, n] of t.hits[p]) if (n / t.games[p] >= thr && !m.has(c)) m.set(c, i); });
+    return m;
+  };
+  const fa = a ? first(a) : new Map(), fb = b ? first(b) : new Map();
+  const lags = new Map();
+  for (const [c, i] of fa) if (fb.has(c) && (i > 0 || fb.get(c) > 0)) lags.set(c, i - fb.get(c));
+  const n = lags.size, d = [...lags.values()];
+  const share = f => (n ? d.filter(f).length / n : 0);
+  return { common: common.length, champions: n, lags, firstFocus: fa, firstOther: fb,
+    earlier: share(x => x < 0), same: share(x => x === 0), later: share(x => x > 0), median: n ? d3.median(d) : null };
+}
+
+/** Por liga e patch: número de partidas e, por campeão, em quantas ele foi escolhido ou banido. */
+export function presenceTable(rows, nPatches) {
+  const tmp = new Map();
+  for (const r of rows) {
+    let L = tmp.get(r.L);
+    if (!L) tmp.set(r.L, L = Array.from({ length: nPatches }, () => new Map()));
+    let g = L[r.P].get(r.gid);
+    if (!g) L[r.P].set(r.gid, g = new Set());
+    for (const c of r.picks) if (c >= 0) g.add(c);
+    for (const c of r.bans) if (c >= 0) g.add(c);
+  }
+  const out = new Map();
+  for (const [league, perPatch] of tmp) {
+    const hits = perPatch.map(games => {
+      const m = new Map();
+      for (const set of games.values()) for (const c of set) m.set(c, (m.get(c) || 0) + 1);
+      return m;
+    });
+    out.set(league, { games: perPatch.map(g => g.size), hits });
+  }
+  return out;
 }
 
 export function wilson(k, n, z = 1.96) {

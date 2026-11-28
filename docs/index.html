@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261128">
+  <link rel="stylesheet" href="css/style.css?v=20261129">
 </head>
 <body>
   <header class="hero" id="topo">
@@ -30,6 +30,7 @@
         <div class="g-head"><p class="g-kicker">CBLOL × LCK e LPL, 2014–2026</p><h3 class="g-title">Cada quadrado é um jogo</h3></div>
         <div class="g-chart"></div>
         <div class="legend g-legend"></div>
+        <p class="g-hint"></p>
       </div>
       <div class="steps">
         <div class="step" id="passo-p1" data-step="p1"><div class="box"><p>Desde 2014, times do CBLOL enfrentaram equipes da Coreia (LCK) e da China (LPL) <b><span data-k="asiaGames"></span> vezes</b> em Mundiais, MSIs, First Stand e Esports World Cup.</p></div></div>
@@ -45,9 +46,26 @@
       </div>
     </section>
 
+    <!-- ============ O PROBLEMA E AS PERGUNTAS ============ -->
+    <section class="interlude problem" id="perguntas">
+      <div class="wrap">
+        <h2>O problema e as perguntas</h2>
+        <p class="prose">Sobre o CBLOL circulam ideias fortes: que o Brasil copia o meta da Ásia com atraso, que aqui os jogos são mais caóticos, que a distância para as ligas de topo é grande. Tabelas de classificação não dizem se isso é verdade, nem <strong>onde</strong> o Brasil fica para trás. Queremos testar essas ideias com o registro de cada partida profissional e deixar você explorar os mesmos dados.</p>
+        <ol class="questions">
+          <li><span class="q">Q1</span><p>Quão longe o CBLOL está das regiões de topo, e isso mudou desde 2014?</p><p class="where"><a href="#cap1">Capítulo 1</a></p></li>
+          <li><span class="q">Q2</span><p>O CBLOL copia o meta asiático com atraso? <em>(H1)</em></p><p class="where"><a href="#cap2">Capítulo 2</a> · <a href="#meta">explorador: o meta</a></p></li>
+          <li><span class="q">Q3</span><p>Que campeões e duplas formam o meta de cada liga, e o que o Brasil joga de diferente?</p><p class="where"><a href="#cap2">Capítulo 2</a> · <a href="#meta">explorador: o meta</a></p></li>
+          <li><span class="q">Q4</span><p>O CBLOL é mais caótico, com mais lutas e mais viradas? <em>(H2)</em></p><p class="where"><a href="#cap3">Capítulo 3</a> · <a href="#partida">explorador: a partida</a></p></li>
+          <li><span class="q">Q5</span><p>O lado do mapa dá vantagem?</p><p class="where"><a href="#cap3">Capítulo 3</a> · <a href="#partida">explorador: a partida</a></p></li>
+          <li><span class="q">Q6</span><p>Onde os brasileiros perdem para a Ásia, e como são os jogadores de cada posição? <em>(H3)</em></p><p class="where"><a href="#cap4">Capítulo 4</a> · <a href="#jogadores">explorador: os jogadores</a></p></li>
+        </ol>
+        <p class="prose small-prose">Os gráficos também são filtros. Clique numa liga, num campeão, numa posição ou num ano, aqui na história ou no explorador, e os demais respondem.</p>
+      </div>
+    </section>
+
     <!-- ============ CAPÍTULO 1 ============ -->
-    <header class="ch-head wrap">
-      <p class="chapter-n">Capítulo 1</p>
+    <header class="ch-head wrap" id="cap1">
+      <p class="chapter-n">Capítulo 1 · Q1</p>
       <h2>Treze anos atrás da Ásia</h2>
     </header>
     <section class="scrolly" data-chart="regioes" aria-label="Capítulo 1: desempenho internacional">
@@ -55,6 +73,7 @@
         <div class="g-head"><p class="g-kicker">Torneios internacionais, 2014–2026</p><h3 class="g-title"></h3></div>
         <div class="g-chart"></div>
         <div class="legend g-legend"></div>
+        <p class="g-hint"></p>
       </div>
       <div class="steps">
         <div class="step" id="passo-r1" data-step="r1"><div class="box"><p>Em <span data-k="intlGames"></span> jogos internacionais entre regiões diferentes, a <b>LCK</b> venceu <span data-k="lckRate"></span> e a <b>LPL</b>, <span data-k="lplRate"></span>. São as duas regiões que dominam o cenário.</p></div></div>
@@ -64,8 +83,8 @@
     </section>
 
     <!-- ============ CAPÍTULO 2 ============ -->
-    <header class="ch-head wrap">
-      <p class="chapter-n">Capítulo 2</p>
+    <header class="ch-head wrap" id="cap2">
+      <p class="chapter-n">Capítulo 2 · Q2 e Q3</p>
       <h2>Quem dita o meta? O patch.</h2>
     </header>
     <section class="scrolly" data-chart="meta" aria-label="Capítulo 2: o meta">
@@ -73,6 +92,7 @@
         <div class="g-head"><p class="g-kicker"></p><h3 class="g-title"></h3></div>
         <div class="g-chart"></div>
         <div class="legend g-legend"></div>
+        <p class="g-hint"></p>
       </div>
       <div class="steps">
         <div class="step" id="passo-s1" data-step="s1"><div class="box"><p>Uma explicação comum: o Brasil copia o meta da Ásia e chega atrasado. Veja <b><span data-k="sync0"></span></b>: a presença no draft sobe e cai <b>junto</b> no CBLOL e na LCK, patch a patch (correlação de <span data-k="sync0r"></span>).</p></div></div>
@@ -83,8 +103,8 @@
     </section>
 
     <!-- ============ CAPÍTULO 3 ============ -->
-    <header class="ch-head wrap">
-      <p class="chapter-n">Capítulo 3</p>
+    <header class="ch-head wrap" id="cap3">
+      <p class="chapter-n">Capítulo 3 · Q4 e Q5</p>
       <h2>O mito do CBLOL caótico</h2>
     </header>
     <section class="scrolly" data-chart="caos" aria-label="Capítulo 3: a partida">
@@ -92,6 +112,7 @@
         <div class="g-head"><p class="g-kicker">Ligas domésticas, 2025–2026 · ponto = valor, traço = IC de 95%</p><h3 class="g-title"></h3></div>
         <div class="g-chart"></div>
         <div class="legend g-legend"></div>
+        <p class="g-hint"></p>
       </div>
       <div class="steps">
         <div class="step" id="passo-c1" data-step="c1"><div class="box"><p>Dizem que o CBLOL é caótico, cheio de lutas. Os dados dizem o contrário: são <b><span data-k="kpmCb"></span> abates por minuto</b>, menos que na LCK (<span data-k="kpmLck"></span>) e na LPL (<span data-k="kpmLpl"></span>).</p></div></div>
@@ -102,8 +123,8 @@
     </section>
 
     <!-- ============ CAPÍTULO 4 ============ -->
-    <header class="ch-head wrap">
-      <p class="chapter-n">Capítulo 4</p>
+    <header class="ch-head wrap" id="cap4">
+      <p class="chapter-n">Capítulo 4 · Q6</p>
       <h2>A diferença começa cedo</h2>
     </header>
     <section class="scrolly" data-chart="cedo" aria-label="Capítulo 4: os jogadores">
@@ -111,6 +132,7 @@
         <div class="g-head"><p class="g-kicker">Jogadores de times do CBLOL nos internacionais, 2025–2026</p><h3 class="g-title">Diferença de ouro aos 15 min para o oponente direto</h3></div>
         <div class="g-chart"></div>
         <div class="legend g-legend"></div>
+        <p class="g-hint"></p>
       </div>
       <div class="steps">
         <div class="step" id="passo-e1" data-step="e1"><div class="box"><p>Se não é o meta nem o estilo, onde o Brasil perde? Nos internacionais, contra qualquer adversário, os jogadores dos times do CBLOL chegam aos 15 minutos com <b><span data-k="gdAll"></span> de ouro</b> em relação ao oponente direto.</p></div></div>
@@ -137,7 +159,7 @@
     <header class="wrap explorer-head">
       <p class="chapter-n">Explorador</p>
       <h2>Explore você mesmo</h2>
-      <p class="prose">As visões abaixo são coordenadas: os filtros da barra valem para todas, e clicar em um campeão destaca o mesmo campeão em cada gráfico.</p>
+      <p class="prose">As visões abaixo são coordenadas. Os filtros da barra valem para todas, e <strong>cada gráfico também filtra os outros</strong>: clique num campeão, numa liga, num jogador ou numa posição, ou arraste sobre a linha do tempo, os gráficos por patch, a curva de ouro e os eixos dos jogadores. O que estiver ativo aparece numa barra no pé da tela, de onde você pode desfazer.</p>
     </header>
 
   <!-- Barra de filtros globais: tudo abaixo dela responde a estes controles -->
@@ -166,6 +188,7 @@
       <div class="field grow">
         <span>Patches <b id="patch-label"></b></span>
         <div id="timeline" class="timeline"></div>
+        <div class="legend tl-legend" id="timeline-legend"></div>
       </div>
       <div class="field presets">
         <span>&nbsp;</span>
@@ -184,7 +207,7 @@
       <div class="wrap">
         <p class="chapter-n">1</p>
         <h2>O meta</h2>
-        <p class="prose">Quais campeões cada liga escolhe e bane, quais duplas aparecem juntas e se o Brasil joga o mesmo jogo que a Coreia e a China. <strong>Clique em um campeão</strong> na rede, na dispersão ou nas barras: as quatro visões se atualizam juntas.</p>
+        <p class="prose">Quais campeões cada liga escolhe e bane, quais duplas aparecem juntas e se o Brasil joga o mesmo jogo que a Coreia e a China. <strong>Clique em um campeão</strong> na rede, na dispersão ou nas barras, e os gráficos das três seções se atualizam.</p>
 
         <div class="search-row">
           <label class="field inline">
@@ -198,8 +221,9 @@
         <div class="grid meta-grid">
           <figure class="card span-network">
             <figcaption>
-              <h3>Rede de sinergia de campeões</h3>
+              <h3><span class="q">Q3</span> Rede de sinergia de campeões</h3>
               <p>Cada nó é um campeão (tamanho = presença no draft, anel = taxa de vitória). Uma aresta liga dois campeões escolhidos no mesmo time (espessura = número de jogos juntos). Arraste para reorganizar.</p>
+              <p class="how">Clique num campeão para filtrar os outros gráficos por ele.</p>
             </figcaption>
             <div class="chart" id="network"></div>
             <div class="legend" id="network-legend"></div>
@@ -207,16 +231,19 @@
 
           <figure class="card">
             <figcaption>
-              <h3>Taxa de pick × taxa de vitória</h3>
+              <h3><span class="q">Q3</span> Taxa de pick × taxa de vitória</h3>
               <p id="scatter-sub">Campeões com pelo menos 8 jogos no recorte.</p>
+              <p class="how">Clique num ponto para filtrar por campeão.</p>
             </figcaption>
             <div class="chart" id="scatter"></div>
+            <div class="legend" id="scatter-legend"></div>
           </figure>
 
           <figure class="card">
             <figcaption>
-              <h3 id="bars-title">Campeões mais presentes</h3>
+              <h3><span class="q">Q3</span> <span id="bars-title">Campeões mais presentes</span></h3>
               <p id="bars-sub">Presença = picks + bans, em % das partidas.</p>
+              <p class="how">Clique numa barra para filtrar por campeão.</p>
             </figcaption>
             <div class="chart" id="bars"></div>
             <div class="legend" id="bars-legend"></div>
@@ -226,16 +253,18 @@
         <div class="grid two">
           <figure class="card">
             <figcaption>
-              <h3 id="presence-title">Presença no draft por patch</h3>
+              <h3><span class="q">Q2</span> <span id="presence-title">Presença no draft por patch</span></h3>
               <p>% das partidas em que o campeão foi escolhido ou banido (média móvel de 3 patches). A faixa clara marca os patches selecionados. <span class="hyp">H1: o meta chega com atraso?</span></p>
+              <p class="how">Arraste sobre o gráfico para filtrar o período em todos os gráficos.</p>
             </figcaption>
             <div class="chart" id="presence"></div>
             <div class="legend" id="presence-legend"></div>
           </figure>
           <figure class="card">
             <figcaption>
-              <h3>Quando o CBLOL adota um campeão</h3>
-              <p>Para cada campeão que passou de 30% de presença nas duas ligas, contando só os patches que ambas jogaram: o CBLOL chegou a esse patamar antes, no mesmo patch ou depois?</p>
+              <h3><span class="q">Q2</span> <span id="adoption-title">Quando o CBLOL adota um campeão</span></h3>
+              <p>Para cada campeão que passou de 30% de presença nas duas ligas, contando só os patches que ambas jogaram: quem chegou primeiro a esse patamar? Recalculado para a liga em foco e o período escolhidos.</p>
+              <p class="how">Clique numa liga para compará-la. Com um campeão selecionado, a coluna à direita mostra quando ele foi adotado.</p>
             </figcaption>
             <div class="chart" id="adoption"></div>
             <div class="legend" id="adoption-legend"></div>
@@ -250,23 +279,27 @@
       <div class="wrap">
         <p class="chapter-n">2</p>
         <h2>A partida</h2>
-        <p class="prose">O que decide um jogo? Quem está à frente aos 15 minutos quase sempre vence? E o lado do mapa, faz diferença? Os gráficos desta seção respondem aos mesmos filtros de liga, lado e patch.</p>
+        <p class="prose">O que decide um jogo? Quem está à frente aos 15 minutos quase sempre vence? E o lado do mapa, faz diferença? Os gráficos desta seção respondem aos filtros de liga e patch; com um campeão selecionado, a curva de ouro ganha uma linha só com as partidas em que ele estava no time.</p>
 
         <div class="grid two">
           <figure class="card">
             <figcaption>
-              <h3>Vitória × vantagem de ouro aos 15 min</h3>
+              <h3><span class="q">Q4</span> Vitória × vantagem de ouro aos 15 min</h3>
               <p>Pontos = taxa de vitória observada em faixas de 1.000 de ouro; curva = regressão logística. <span class="hyp">H2: viradas mais comuns no CBLOL?</span></p>
+              <p class="how">Arraste na horizontal para filtrar por faixa de ouro; clique fora da faixa para limpar.</p>
             </figcaption>
             <div class="chart" id="goldcurve"></div>
             <div class="legend" id="goldcurve-legend"></div>
+            <p class="finding" id="gold-finding"></p>
           </figure>
           <figure class="card">
             <figcaption>
-              <h3>Taxa de viradas por liga</h3>
+              <h3><span class="q">Q4</span> Taxa de viradas por liga</h3>
               <p>% das partidas vencidas por quem estava atrás por 1.500 de ouro ou mais aos 15 min. Barras finas = intervalo de confiança de 95%.</p>
+              <p class="how">Clique numa liga para compará-la.</p>
             </figcaption>
             <div class="chart" id="comeback"></div>
+            <div class="legend" id="comeback-legend"></div>
             <p class="finding" id="h2-finding"></p>
           </figure>
         </div>
@@ -274,16 +307,19 @@
         <div class="grid two">
           <figure class="card">
             <figcaption>
-              <h3>Vitórias do lado azul</h3>
+              <h3><span class="q">Q5</span> Vitórias do lado azul</h3>
               <p>% de vitórias do time do lado azul, por liga (ponto), com intervalo de confiança de 95% (traço). A linha vertical marca 50%, que é o esperado sem vantagem de lado.</p>
+              <p class="how">Clique numa liga para compará-la.</p>
             </figcaption>
             <div class="chart" id="blueside"></div>
+            <div class="legend" id="blueside-legend"></div>
             <p class="finding" id="blue-finding"></p>
           </figure>
           <figure class="card">
             <figcaption>
-              <h3>Lado azul ao longo dos patches</h3>
+              <h3><span class="q">Q5</span> Lado azul ao longo dos patches</h3>
               <p>Média móvel de 3 patches para as duas ligas selecionadas.</p>
+              <p class="how">Arraste sobre o gráfico para filtrar o período.</p>
             </figcaption>
             <div class="chart" id="bluepatch"></div>
             <div class="legend" id="bluepatch-legend"></div>
@@ -322,45 +358,92 @@
 
         <figure class="card wide">
           <figcaption>
-            <h3 id="pc-title">Perfil dos atiradores: percentil em relação à mesma posição</h3>
+            <h3><span class="q">Q6</span> <span id="pc-title">Perfil dos atiradores: percentil em relação à mesma posição</span></h3>
             <p>Cada linha é um jogador com 8 jogos ou mais no ano. Linha branca = jogador escolhido; tracejado = média da liga comparada.</p>
+            <p class="how">Arraste sobre os eixos para filtrar jogadores; clique numa linha para escolher um. Campeão e time selecionados também filtram aqui.</p>
           </figcaption>
           <div class="chart" id="parcoords"></div>
           <div class="legend" id="pc-legend"></div>
-          <p class="note">Atenção: as diferenças de ouro e de CS aos 15 minutos são medidas contra o adversário da <em>mesma liga</em>, então a média de cada liga fica perto de zero. Para comparar regiões, veja os confrontos internacionais ao lado.</p>
+          <p class="note filter-note" id="pc-filters" aria-live="polite"></p>
+          <p class="note">Atenção: as diferenças de ouro e de CS aos 15 minutos são medidas contra o adversário da <em>mesma liga</em>, então a média de cada liga fica perto de zero. Para comparar regiões, veja os confrontos internacionais abaixo. O filtro de lado não se aplica a esta seção, porque os dados de jogador são somados por ano.</p>
         </figure>
 
         <div class="grid two">
           <figure class="card">
             <figcaption>
-              <h3>Jogadores no filtro <span id="pc-count" class="count"></span></h3>
-              <p>Clique em uma linha para destacar o jogador. Ordenado por número de jogos.</p>
+              <h3><span class="q">Q6</span> <span id="pool-title">Campeões dos jogadores no filtro</span></h3>
+              <p>Quantos jogadores do filtro têm cada campeão entre os 3 que mais jogaram no ano. A lista acompanha os eixos arrastados acima.</p>
+              <p class="how">Clique numa barra para filtrar todos os gráficos pelo campeão.</p>
             </figcaption>
-            <div class="table-wrap"><table id="p-table"></table></div>
+            <div class="chart" id="pool"></div>
+            <div class="legend" id="pool-legend"></div>
           </figure>
           <figure class="card">
             <figcaption>
-              <h3>Brasileiros nos internacionais: diferença de ouro aos 15 min</h3>
+              <h3><span class="q">Q6</span> Brasileiros nos internacionais: diferença de ouro aos 15 min</h3>
               <p>Diferença média de ouro aos 15 min contra o oponente direto, por posição, para jogadores de times do CBLOL em First Stand, MSI, EWC e Worlds. <span class="hyp">H3</span></p>
+              <p class="how">Clique numa posição para ver os jogadores dela.</p>
             </figcaption>
             <div class="chart" id="h3"></div>
             <div class="legend" id="h3-legend"></div>
             <p class="finding" id="h3-finding"></p>
           </figure>
         </div>
+
+        <figure class="card wide">
+          <figcaption>
+            <h3><span class="q">Q6</span> Jogadores no filtro <span id="pc-count" class="count"></span></h3>
+            <p>Clique em uma linha para destacar o jogador. Ordenado por número de jogos.</p>
+          </figcaption>
+          <div class="table-wrap"><table id="p-table"></table></div>
+        </figure>
       </div>
     </section>
 
   </main>
   </div>
 
+  <section class="wrap decisions" id="decisoes">
+    <h2>Como as visualizações foram escolhidas</h2>
+    <p class="prose">Para cada pergunta, escolhemos a forma pelo tipo de dado e usamos posição e comprimento para o que precisa ser comparado com precisão (efetividade). Cada canal só codifica o que o dado de fato tem (expressividade).</p>
+    <div class="decisions-table">
+      <table>
+        <thead><tr><th>Visualização</th><th>Pergunta</th><th>Por que esta forma</th><th>Codificação</th><th>Filtra por</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Quadrados, um por jogo</th><td>Q1</td><td>A amostra é pequena (30 jogos): uma marca por jogo mostra o total e a única vitória sem sugerir precisão que uma porcentagem não teria.</td><td>posição = ano; cor = resultado</td><td>clique: ano</td></tr>
+            <tr><th scope="row">Barras ordenadas</th><td>Q1, Q3, Q6</td><td>Comparar magnitudes pelo comprimento em escala comum, com eixo a partir do zero.</td><td>comprimento = valor; cor = liga ou tipo</td><td>clique: região, campeão ou posição</td></tr>
+            <tr><th scope="row">Linhas</th><td>Q1, Q2, Q5</td><td>Mostrar tendência ao longo de anos e patches. O tracejado é um segundo canal além da cor.</td><td>x = tempo; y = taxa</td><td>clique: ano; arraste: período</td></tr>
+            <tr><th scope="row">Dispersão</th><td>Q3</td><td>Relacionar duas variáveis quantitativas por campeão, as duas em posição.</td><td>x = pick; y = vitória</td><td>clique: campeão</td></tr>
+            <tr><th scope="row">Barras 100% empilhadas</th><td>Q2</td><td>Cada liga é um todo dividido em três: quem adotou primeiro.</td><td>comprimento = parte; cor = quem foi primeiro</td><td>clique: liga</td></tr>
+            <tr><th scope="row">Barras divergentes</th><td>Q6</td><td>A diferença de ouro tem sinal: as barras partem do zero, e o lado mostra quem estava na frente.</td><td>comprimento = diferença; cor = grupo de adversários</td><td>clique: posição</td></tr>
+            <tr><th scope="row">Halteres</th><td>Q3</td><td>O que importa é a distância entre dois valores do mesmo campeão.</td><td>posição = % de partidas; cor = liga</td><td>clique: campeão</td></tr>
+            <tr><th scope="row">Ponto com intervalo</th><td>Q4, Q5</td><td>Mostrar a incerteza. Com ponto, o eixo pode começar acima de zero sem distorcer, o que uma barra não permitiria.</td><td>posição = taxa; traço = IC de 95%</td><td>clique: liga</td></tr>
+            <tr><th scope="row">Pontos e curva logística</th><td>Q4</td><td>A chance de vitória não cresce em linha reta com o ouro. Os pontos mostram o observado, e a curva, o ajuste.</td><td>x = ouro aos 15; y = vitória</td><td>arraste: faixa de ouro</td></tr>
+            <tr><th scope="row">Rede de força (especial)</th><td>Q3</td><td>Duplas são relações entre itens, um dado de rede. A posição só aproxima quem joga junto e não é lida como valor.</td><td>tamanho = presença; espessura = jogos juntos; anel = vitória em torno de 50%</td><td>clique: campeão; arraste: nós</td></tr>
+            <tr><th scope="row">Coordenadas paralelas (especial)</th><td>Q6</td><td>Oito métricas para dezenas de jogadores. No lugar de um radar, que usa área e ângulo, os eixos paralelos permitem comparar posições e filtrar.</td><td>cada eixo = percentil na posição</td><td>arraste: eixos; clique: jogador</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub-h">O papel de cada cor</h3>
+    <ul class="color-roles">
+      <li><i style="background:var(--focus)"></i><b>Azul</b>: a liga em foco (o CBLOL, por padrão).</li>
+      <li><i style="background:var(--compare)"></i><b>Laranja</b>: a liga comparada e, na história, a Ásia (LCK e LPL). Nas linhas, vem com tracejado quando é preciso distinguir.</li>
+      <li><i style="background:var(--neutral)"></i><b>Cinza</b>: contexto, as demais ligas.</li>
+      <li><i style="background:var(--gold)"></i><b>Dourado</b>: destaque e seleção (duplas e parceiros do campeão, faixa arrastada, a única vitória no prólogo).</li>
+      <li><i style="background:var(--text)"></i><b>Branco</b>: o item escolhido.</li>
+      <li><i class="ramp"></i><b>Vermelho, cinza e azul</b> (divergente): só para taxa de vitória abaixo ou acima de 50%, no anel da rede.</li>
+    </ul>
+    <p class="note">O par azul e laranja passou no teste de separação para daltonismo (ΔE 26,8 na protanopia, contra um mínimo de 8) e de contraste com o fundo. Os gráficos têm legenda ou rótulo direto, e os valores aparecem ao passar o mouse.</p>
+  </section>
+
   <footer class="wrap foot">
     <p><strong>Dados:</strong> <a href="https://oracleselixir.com/tools/downloads">Oracle's Elixir</a> (Tim Sevenhuysen), partidas de <span id="data-range"></span>; ícones e classes do <a href="https://developer.riotgames.com/docs/lol#data-dragon">Data Dragon</a> (Riot Games). Em 2025 o CBLOL disputou a LTA Sul (com duas equipes latino-americanas) e a LCS disputou a LTA Norte; os playoffs cruzados da LTA foram atribuídos à região de cada equipe. A LPL de 2025 tem cobertura parcial: entra nas estatísticas de draft, mas não nas de ouro aos 15 min.</p>
     <p><strong>Ferramentas:</strong> Python (pandas, SciPy) para o tratamento; D3.js v7 para as visualizações. Código no <a href="https://github.com/AndreyHenrique/quem-dita-o-meta">GitHub</a>. Riot Games não endossa este projeto.</p>
   </footer>
 
+  <div class="selection" id="selection" role="region" aria-label="Filtros ativos" hidden></div>
   <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261128"></script>
-  <script type="module" src="js/story.js?v=20261128"></script>
+  <script type="module" src="js/main.js?v=20261129"></script>
+  <script type="module" src="js/story.js?v=20261129"></script>
 </body>
 </html>

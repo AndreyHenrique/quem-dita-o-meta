@@ -21,7 +21,7 @@ export function parcoords(el, { groups, onSelect, onFilter }) {
   const svg = d3.select(el).append("svg").attr("height", H);
   const gBg = svg.append("g"), gHit = svg.append("g"), gFg = svg.append("g"), gAxes = svg.append("g");
   const brushes = new Map(); // eixo -> [lo, hi] em percentil
-  let pop = [], selKey = null, compare = null, focus = null, x, y, axesSel;
+  let pop = [], selKey = null, compare = null, focus = null, champ = null, team = null, x, y, axesSel;
 
   function pctRank(values) {
     const sorted = values.filter(v => v != null).sort((a, b) => a - b);
@@ -31,8 +31,8 @@ export function parcoords(el, { groups, onSelect, onFilter }) {
     };
   }
 
-  function render({ players, focusL, compareL, selected }) {
-    focus = focusL; compare = compareL; selKey = selected;
+  function render({ players, focusL, compareL, selected, champion = null, teamName = null }) {
+    focus = focusL; compare = compareL; selKey = selected; champ = champion; team = teamName;
     const W = widthOf(el, 320);
     svg.attr("width", W);
     x = d3.scalePoint().domain(AXES.map(a => a.k)).range([m.l + 20, W - m.r - 20]);
@@ -104,11 +104,18 @@ export function parcoords(el, { groups, onSelect, onFilter }) {
     applyBrush();
   }
 
+  // Filtros combinados: eixos arrastados, time e campeão (jogadores que o têm entre os 3 mais jogados).
   function applyBrush() {
-    const pass = d => [...brushes].every(([k, [lo, hi]]) => d.r[k] != null && d.r[k] >= lo && d.r[k] <= hi);
-    gBg.selectAll("path").attr("stroke-opacity", d => brushes.size ? (pass(d) ? 0.85 : 0.06) : (d.p.L === focus || d.p.L === compare ? 0.6 : 0.22));
+    const byAxes = d => [...brushes].every(([k, [lo, hi]]) => d.r[k] != null && d.r[k] >= lo && d.r[k] <= hi);
+    const byTeam = d => team == null || (d.p.team === team && d.p.L === focus);
+    const base = pop.filter(d => byAxes(d) && byTeam(d));
+    // Se ninguém da posição usa o campeão, ele não filtra (a tabela avisa).
+    const champActive = champ != null && base.some(d => d.p.champs.includes(champ));
+    const pass = d => byAxes(d) && byTeam(d) && (!champActive || d.p.champs.includes(champ));
+    const filtering = brushes.size > 0 || team != null || champActive;
+    gBg.selectAll("path").attr("stroke-opacity", d => filtering ? (pass(d) ? 0.85 : 0.05) : (d.p.L === focus || d.p.L === compare ? 0.6 : 0.22));
     gHit.selectAll("path").attr("display", d => pass(d) ? null : "none");
-    onFilter(pop.filter(pass).map(d => d.p));
+    onFilter({ list: pop.filter(pass).map(d => d.p), base: base.map(d => d.p), champActive });
   }
 
   function clear() { brushes.clear(); } // o próximo render remove as seleções visuais
