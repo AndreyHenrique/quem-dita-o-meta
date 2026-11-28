@@ -74,7 +74,8 @@ docs/                # site estático (GitHub Pages serve esta pasta)
   data/              # games.json, players.json, meta.json, insights.json, story.json
 data/raw/            # CSVs brutos 2014-2026 (fora do git)
 slides/              # deck do checkpoint, capturas e roteiro do vídeo
-entrega/screenshots/ # capturas do site final
+slides/final/        # apresentação final (15 min): slides, imagens, roteiro e gerador do PDF
+entrega/             # apresentacao.pdf e capturas do site final
 ```
 
 ## Como reproduzir
@@ -87,6 +88,7 @@ python pipeline/03_build.py
 python pipeline/04_insights.py
 python pipeline/05_story.py      # lê também os CSVs de 2014 a 2024
 python -m http.server 8765 --directory docs   # abra http://localhost:8765
+node slides/final/render_pdf.mjs   # gera entrega/apresentacao.pdf (precisa do Edge e do Node 22+)
 ```
 
 ## Dados e decisões
