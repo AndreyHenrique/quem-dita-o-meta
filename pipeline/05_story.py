@@ -70,14 +70,15 @@ def history() -> dict:
     I = I[(I["teamname"] != I["opp"]) & I["region"].notna() & I["opp_region"].notna()]
     I = I[I["region"] != I["opp_region"]]  # confronto interno não diz nada sobre a região
 
-    by_year = {}
-    for r in ["CBLOL", "LCK", "LPL"]:
-        g = I[I["region"] == r].groupby("year")["result"].agg(["size", "sum"])
-        by_year[r] = [{"y": int(y), "n": int(v["size"]), "w": int(v["sum"])} for y, v in g.iterrows()]
     rank = I.groupby("region")["result"].agg(["size", "sum"])
     rank = rank[rank["size"] >= 30]
     ranking = sorted(({"region": k, "n": int(v["size"]), "w": int(v["sum"])} for k, v in rank.iterrows()),
                      key=lambda d: -d["w"] / d["n"])
+    # Série anual de todas as regiões do ranking: no site, clicar numa barra acrescenta a linha da região.
+    by_year = {}
+    for r in [d["region"] for d in ranking]:
+        g = I[I["region"] == r].groupby("year")["result"].agg(["size", "sum"])
+        by_year[r] = [{"y": int(y), "n": int(v["size"]), "w": int(v["sum"])} for y, v in g.iterrows()]
     br = I[I["region"] == "CBLOL"]
     va = br[br["opp_region"].isin(["LCK", "LPL"])].sort_values("date")
     vs_asia = [{"year": int(r.year), "event": INTL[r.league], "team": r.teamname, "opp": r.opp,
