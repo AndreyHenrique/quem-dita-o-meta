@@ -154,9 +154,9 @@ function regioes(f) {
     fade(bars, isBars, t); fade(lines, !isBars, t);
 
     // Barras: taxa de vitória contra outras regiões, 2014-2026
-    const mb = { t: 6, r: 52, b: 26, l: W < 560 ? 118 : 168 };
+    const mb = { t: 6, r: 44, b: 26, l: W < 560 ? 112 : 140 };
     const y = d3.scaleBand(ranking.map(d => d.region), [mb.t, Hh - mb.b]).padding(0.3);
-    const x = d3.scaleLinear([0, 0.8], [mb.l, W - mb.r]);
+    const x = d3.scaleLinear([0, d3.max(ranking, d => d.rate) * 1.04], [mb.l, W - mb.r]);
     const hot = d => (step === "r1" ? ASIA.has(d.region) : ASIA.has(d.region) || d.region === "CBLOL");
     const fill = d => (d.region === "CBLOL" && step !== "r1" ? C.focus : ASIA.has(d.region) ? C.compare : C.neutral);
     const row = bars.selectAll("g.row").data(ranking, d => d.region).join(e => {
@@ -299,9 +299,9 @@ function metaChart(f) {
       .call(d3.axisBottom(xs).ticks(5).tickFormat(d3.format(".0%")));
 
     // Halteres: % das partidas com o campeão, CBLOL x LCK+LPL
-    const md = { t: 8, r: 64, b: 26, l: W < 560 ? 110 : 132 };
+    const md = { t: 8, r: 50, b: 26, l: W < 560 ? 110 : 132 };
     const yd = d3.scaleBand(dumb.map(d => d.champ), [md.t, Hh - md.b]).padding(0.2);
-    const xd = d3.scaleLinear([0, d3.max(dumb, d => Math.max(d.cblol, d.asia)) * 1.08], [md.l, W - md.r]);
+    const xd = d3.scaleLinear([0, d3.max(dumb, d => Math.max(d.cblol, d.asia)) * 1.02], [md.l, W - md.r]);
     D.selectAll("g.gx").data([0]).join("g").attr("class", "gx axis grid-lines").attr("transform", `translate(0,${Hh - md.b})`)
       .call(d3.axisBottom(xd).ticks(5).tickFormat(d3.format(".0%")).tickSize(-(Hh - md.t - md.b)))
       .call(g => g.select(".domain").remove());
@@ -359,11 +359,11 @@ function caos(f) {
     const t = trans(f.svg, animate);
     const mt = M[step];
     const data = LEAGUES.map(g => ({ g, ...mt.get(g) }));
-    const m = { t: 10, r: 70, b: 32, l: 70 };
+    const m = { t: 10, r: W < 500 ? 44 : 30, b: 32, l: 64 };
     let lo = d3.min(data, d => d.lo), hi = d3.max(data, d => d.hi);
     if (mt.ref != null) { lo = Math.min(lo, mt.ref); hi = Math.max(hi, mt.ref); }
-    const pad = (hi - lo) * 0.12;
-    const x = d3.scaleLinear([lo - pad, hi + pad], [m.l, W - m.r]).nice();
+    const pad = (hi - lo) * 0.08;
+    const x = d3.scaleLinear([lo - pad, hi + pad], [m.l, W - m.r]);
     const y = d3.scaleBand(LEAGUES, [m.t, Hh - m.b]).padding(0.4);
     const g = layer(f.svg, "dots");
     g.selectAll("g.gx").data([0]).join("g").attr("class", "gx axis grid-lines").attr("transform", `translate(0,${Hh - m.b})`)
