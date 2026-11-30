@@ -90,7 +90,7 @@ Transformamos isso em seis perguntas: quão longe o CBLOL está do topo desde 20
 
 ### 4. Os dados · Célio · 1:25 · 50 s
 
-Os dados vêm do Oracle’s Elixir, que publica gratuitamente um arquivo CSV por ano com as partidas profissionais. Baixamos por script os treze arquivos, de 2014 a 2026: são 858 megabytes e 1,2 milhão de linhas, com doze linhas por partida e 165 colunas, entre categorias, números e datas. Os ícones dos campeões vêm do Data Dragon, da Riot. Em Python, filtramos as seis ligas principais e os internacionais, limpamos os nomes das ligas, atribuímos a região de cada time e geramos os arquivos JSON que o site lê. De 2025 e 2026, ficamos com 5.579 partidas.
+Os dados vêm do Oracle’s Elixir, que publica gratuitamente um arquivo CSV por ano com as partidas profissionais. Baixamos os treze arquivos, de 2014 a 2026, os dois últimos por script: são 858 megabytes e 1,2 milhão de linhas, com doze linhas por partida e 165 colunas, entre categorias, números e datas. Os ícones dos campeões vêm do Data Dragon, da Riot. Em Python, filtramos as seis ligas principais e os internacionais, limpamos os nomes das ligas, atribuímos a região de cada time e geramos os arquivos JSON que o site lê. De 2025 e 2026, ficamos com 5.579 partidas.
 
 ### 5. A solução e as tecnologias · Célio · 2:15 · 35 s
 

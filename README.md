@@ -109,7 +109,7 @@ entrega/             # apresentacao.pdf e capturas do site final
 
 ```bash
 pip install -r requirements.txt
-python pipeline/01_download.py   # se o Drive bloquear, baixe os CSVs manualmente para data/raw/
+python pipeline/01_download.py   # baixa 2025 e 2026; baixe os CSVs de 2014 a 2024 (e estes, se o Drive bloquear) manualmente para data/raw/
 python pipeline/02_champions.py
 python pipeline/03_build.py
 python pipeline/04_insights.py
