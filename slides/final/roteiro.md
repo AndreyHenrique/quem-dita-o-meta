@@ -159,7 +159,7 @@ As principais dificuldades viraram lições. O calendário inventou um atraso na
 
 ### 17. Divisão do trabalho · Andrey · 11:55 · 30 s
 
-Sobre a equipe: o pipeline inicial em Python, do download dos dados aos testes das hipóteses, fizemos juntos. Depois, o Célio ficou com a preparação dos dados, e eu, com o storytelling final, a história que abre o site. No checkpoint, em 23 de novembro, o site já estava no ar; até o dia 28, fechamos a história e a coordenação entre os gráficos.
+Sobre a equipe: o pipeline inicial em Python, do download dos dados aos testes das hipóteses, fizemos juntos. Depois, eu fiquei com a preparação dos dados, e o Célio, com o storytelling final, a história que abre o site. No checkpoint, em 23 de novembro, o site já estava no ar; até o dia 28, fechamos a história e a coordenação entre os gráficos.
 
 ### 18. Conclusões · Andrey · 12:25 · 30 s
 

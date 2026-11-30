@@ -19,8 +19,8 @@ Equipe: Andrey Henrique de Abreu Carneiro (555740) e Célio Renan Pereira Costa 
 ## Divisão do trabalho
 
 - **Andrey e Célio:** o pipeline inicial em Python, do download dos dados aos testes das hipóteses.
-- **Célio:** a preparação dos dados.
-- **Andrey:** o storytelling final, a história em scrollytelling que abre o site.
+- **Andrey:** a preparação dos dados.
+- **Célio:** o storytelling final, a história em scrollytelling que abre o site.
 
 ## Como rodar o site
 
