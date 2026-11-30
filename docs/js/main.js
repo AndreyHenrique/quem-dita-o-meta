@@ -410,7 +410,7 @@ function renderAdoption() {
     const pl = insights.h1.lag_similarity.LCK.paired, pp = insights.h1.lag_similarity.LPL.paired;
     setFinding("h1-finding", "Campeão a campeão, o CBLOL não adota mais tarde que a Ásia.",
       `Contando só os patches que as duas ligas jogaram, ${fmtPct(lck.share_cblol_later)} dos campeões chegaram depois ao CBLOL que à LCK, ${fmtPct(lck.share_same_patch)} no mesmo patch e ${fmtPct(lck.share_cblol_earlier)} antes (p = ${fmtNum(lck.wilcoxon_p, 2)}); com a LPL, o quadro é o mesmo (p = ${fmtNum(lpl.wilcoxon_p, 2)}). ` +
-      `O sinal de atraso aparece só no meta como um todo: em ${fmtPct(pl.share_prev_better)} dos patches, o CBLOL se parece mais com a LCK do patch anterior (r = ${fmtNum(pl.r_prev, 3)}) do que com a do mesmo patch (r = ${fmtNum(pl.r_same, 3)}; p = ${fmtNum(pl.wilcoxon_p, 2)}). Com a LPL, não (p = ${fmtNum(pp.wilcoxon_p, 2)}).`);
+      `Só o meta como um todo sugere atraso: em ${fmtPct(pl.share_prev_better)} dos patches, o CBLOL se parece mais com a LCK do patch anterior (r = ${fmtNum(pl.r_prev, 3)}) do que com a do mesmo patch (r = ${fmtNum(pl.r_same, 3)}; p = ${fmtNum(pl.wilcoxon_p, 2)}). Corrigido pelas cinco ligas testadas (Bonferroni), p = ${fmtNum(Math.min(1, 5 * pl.wilcoxon_p), 2)}: não é significativo. Com a LPL, o sinal não aparece (p = ${fmtNum(pp.wilcoxon_p, 2)}).`);
   } else {
     const d = data.find(x => x.selected) || data[0];
     setFinding("h1-finding", `No recorte, ${withArticle(focus)} em relação ${d.i === CBLOL ? "ao CBLOL" : `à ${d.label}`}:`,
@@ -516,17 +516,17 @@ function renderH3() {
     setFinding("h3-finding", `${POS_LABEL[shared.pos]}: ${fmtSigned(asia[sel])} de ouro aos 15 min contra LCK e LPL.`,
       `Contra todos os adversários, ${fmtSigned(all[sel])}. O perfil e a tabela mostram os jogadores da posição. A amostra internacional é pequena.`);
   } else {
-    setFinding("h3-finding", "Times brasileiros chegam aos 15 minutos atrás em todas as posições, mais na selva, no meio e no atirador.",
+    setFinding("h3-finding", "Na média, os brasileiros chegam aos 15 minutos atrás em todas as posições, mais na selva, no meio e no atirador.",
       `Contra LCK e LPL, o déficit médio é de ${fmtSigned(h.CBLOL_vs_LCK_LPL.gd15_mean_player)} de ouro por jogador e o resultado foi 0 vitória em ${h.CBLOL_vs_LCK_LPL.games} jogos. ` +
-      `O dano por minuto também é menor (${fmtPct(h.dpm_ratio)} do dos adversários), mas isso é em parte consequência de estar perdendo. A amostra é pequena.`);
+      `O dano por minuto também é menor (${fmtPct(h.dpm_ratio)} do dos adversários), mas isso é em parte consequência de estar perdendo. A amostra é pequena: contra LCK e LPL, a margem de erro do topo inclui zero.`);
   }
 }
 
 function renderVerdicts() {
   const ad = insights.h1.adoption, h2 = insights.h2.by_league, b = insights.blue, h = insights.h3;
   const items = [
-    { tag: "part", t: "Sinal fraco", h: "H1 · O meta chega com atraso",
-      p: `Campeão a campeão, não há atraso: o CBLOL adota junto com LCK e LPL (${fmtPct(ad.LCK.share_cblol_later)} depois, ${fmtPct(ad.LCK.share_cblol_earlier)} antes da LCK). Só o meta como um todo lembra o da LCK do patch anterior (em ${fmtPct(insights.h1.lag_similarity.LCK.paired.share_prev_better)} dos patches); com a LPL, nem isso.` },
+    { tag: "part", t: "Não confirmada", h: "H1 · O meta chega com atraso",
+      p: `Campeão a campeão, não vimos atraso: o CBLOL adota junto com LCK e LPL (${fmtPct(ad.LCK.share_cblol_later)} depois, ${fmtPct(ad.LCK.share_cblol_earlier)} antes da LCK). Só o meta como um todo lembra o da LCK do patch anterior (em ${fmtPct(insights.h1.lag_similarity.LCK.paired.share_prev_better)} dos patches), um sinal que não é significativo ao corrigir pelas cinco ligas (p = ${fmtNum(Math.min(1, 5 * insights.h1.lag_similarity.LCK.paired.wilcoxon_p), 2)}).` },
     { tag: "no", t: "Refutada", h: "H2 · Mais viradas no CBLOL",
       p: `Quem perde por 1.500 de ouro aos 15 vira ${fmtPct(h2.CBLOL.comeback_rate)} das vezes no CBLOL, contra ${fmtPct(h2.LCK.comeback_rate)} na LCK e ${fmtPct(h2.LPL.comeback_rate)} na LPL. A liga das viradas é a LEC (${fmtPct(h2.LEC.comeback_rate)}).` },
     { tag: "yes", t: "Confirmada", h: "Lado azul tem vantagem",

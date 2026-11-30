@@ -139,11 +139,11 @@ Voltando às perguntas. A primeira: a distância é grande e antiga. Nos jogos c
 
 ### 12. H1 · atraso do meta · Andrey · 8:20 · 50 s
 
-Na H1: o Brasil copia o meta com atraso? Nossa primeira análise dizia que sim, um patch depois. Era um erro nosso: o CBLOL não joga alguns patches, como o 15.01, e isso criava um atraso falso. Adotar, aqui, é chegar a 30% de presença no draft. Comparando só os patches que as duas ligas jogaram, o atraso mediano é zero: em relação à LCK, 36% dos campeões chegam depois, 28% no mesmo patch e 36% antes. Sobra um sinal fraco: em 68% dos patches, o meta brasileiro lembra mais o da LCK do patch anterior. Com a LPL, nem isso.
+Na H1: o Brasil copia o meta com atraso? Nossa primeira análise dizia que sim, um patch depois. Era um erro nosso: o CBLOL não joga alguns patches, como o 15.01, e isso criava um atraso falso. Adotar, aqui, é chegar a 30% de presença no draft. Comparando só os patches que as duas ligas jogaram, o atraso mediano é zero: em relação à LCK, 36% dos campeões chegam depois, 28% no mesmo patch e 36% antes. Em 68% dos patches, o meta brasileiro lembra mais o da LCK do patch anterior, mas, corrigindo pelas cinco ligas testadas, isso não é significativo.
 
 ### 13. Q3 · sotaque · Andrey · 9:10 · 30 s
 
-Na terceira pergunta, o meta sobe e cai junto: a presença da Gwen no CBLOL e na LCK tem correlação de 0,92. Mas o Brasil tem sotaque: o Aatrox aparece em 14% das partidas do CBLOL, contra 6% na Coreia e na China. Quem dita o meta é o patch, mas cada liga escolhe do seu jeito.
+Na terceira pergunta, o meta sobe e cai junto: entre 42 campeões, a correlação mediana entre CBLOL e LCK é 0,82; na Gwen, chega a 0,92. Mas o Brasil tem sotaque: o Aatrox aparece em 14% das partidas do CBLOL, contra 6% na Coreia e na China. Quem dita o meta é o patch, mas cada liga escolhe do seu jeito.
 
 ### 14. H2 e Q5 · Célio · 9:40 · 50 s
 
@@ -151,11 +151,11 @@ A H2 é o mito do CBLOL caótico. Os dados mostram o contrário: são 0,86 abate
 
 ### 15. H3 · começa cedo · Andrey · 10:30 · 45 s
 
-Na H3: onde o Brasil perde? Tivemos que mudar o teste: a diferença de ouro aos 15 minutos é medida contra o rival direto, então só os jogos internacionais comparam regiões. Contra a LCK e a LPL, os brasileiros chegam aos 15 minutos com 595 de ouro a menos cada, em todas as posições, mais na selva, no meio e no atirador, e perderam os 14 jogos. O dano também é menor, mas por estarem atrás. Confirmada com ressalvas: a amostra é pequena.
+Na H3: onde o Brasil perde? Tivemos que mudar o teste: a diferença de ouro aos 15 minutos é medida contra o rival direto, então só os jogos internacionais comparam regiões. Contra a LCK e a LPL, os brasileiros chegam aos 15 minutos com 595 de ouro a menos cada, em média, mais na selva, no meio e no atirador; no topo, a margem de erro inclui zero. E perderam os 14 jogos. O dano também é menor, mas por estarem atrás. Confirmada com ressalvas: a amostra é pequena.
 
 ### 16. Dificuldades e lições aprendidas · Célio · 11:15 · 40 s
 
-As principais dificuldades viraram lições. O calendário inventou um atraso na H1, que só sumiu comparando os patches das duas ligas. A diferença de ouro só compara quem enfrentou o mesmo rival, por isso a H3 foi para os internacionais. A seção de jogadores ignorava os filtros, e corrigimos. No celular, o arrasto travava a rolagem, e o cache misturava versões do site. Limitações: poucos jogos internacionais, a LPL de 2025 incompleta e correlações que não provam causa.
+As principais dificuldades viraram lições. O calendário inventou um atraso na H1, que só sumiu comparando os patches das duas ligas. A diferença de ouro só compara quem enfrentou o mesmo rival, por isso a H3 foi para os internacionais. A seção de jogadores ignorava os filtros, e corrigimos. No celular, o arrasto travava a rolagem, e o cache misturava versões do site. Limitações: poucos jogos internacionais, a LPL com dados parciais e correlações que não provam causa.
 
 ### 17. Divisão do trabalho · Andrey · 11:55 · 30 s
 
@@ -163,7 +163,7 @@ Sobre a equipe: o pipeline inicial em Python, do download dos dados aos testes d
 
 ### 18. Conclusões · Andrey · 12:25 · 30 s
 
-Para fechar: a H1 teve só um sinal fraco; a H2 foi refutada; a vantagem do lado azul se confirmou; e a H3 se confirmou com ressalvas. Respondendo ao título: quem dita o meta é o patch, e as ligas mudam juntas. Não encontramos um atraso claro no meta nem mais caos nas partidas. Nos internacionais, a diferença já aparece nos primeiros quinze minutos.
+Para fechar: a H1 não se confirmou; a H2 foi refutada; a vantagem do lado azul se confirmou; e a H3 se confirmou com ressalvas. Respondendo ao título: quem dita o meta é o patch, e as ligas mudam juntas. Não encontramos um atraso claro no meta nem mais caos nas partidas. Nos internacionais, a diferença já aparece nos primeiros quinze minutos.
 
 ### 19. Obrigado · Andrey · 12:55 · 10 s
 
@@ -173,8 +173,8 @@ O site está no ar para vocês explorarem. Obrigado! Ficamos à disposição par
 
 - **Por que não um radar para os jogadores?** O radar codifica por área e ângulo, depende da ordem dos eixos e não permite comparar dezenas de jogadores. Nas coordenadas paralelas, a leitura é por posição, e dá para filtrar cada eixo.
 - **O que a posição de um nó significa na rede?** Nada como valor. A força só aproxima quem joga junto. Os valores estão no tamanho, na espessura e na cor do anel.
-- **A correlação de 0,92 prova que o Brasil não copia a Ásia?** Não. Ela mostra que a presença sobe e cai junto. O teste de atraso é o da adoção, campeão a campeão, e o pareado por patch, que deu o sinal fraco.
-- **Por que 30% de presença para marcar a adoção?** Foi o limite adotado para dizer que o campeão entrou no meta. Não testamos outros limites, e isso é uma limitação.
+- **A correlação prova que o Brasil não copia a Ásia?** Não. O 0,92 é só da Gwen, um dos exemplos mais visíveis; a mediana de 42 campeões é 0,82. Ela mostra que a presença sobe e cai junto. O teste de atraso é o da adoção, campeão a campeão, e o pareado por patch, que com a LCK dá p = 0,02, mas 0,09 ao corrigir pelas cinco ligas.
+- **Por que 30% de presença para marcar a adoção?** Foi o limite adotado para dizer que o campeão entrou no meta. Com limites de 20%, 40% e 50%, o atraso mediano em relação à LCK e à LPL continua zero.
 - **Por que a H3 usa só os internacionais?** A diferença de ouro aos 15 minutos é medida contra o rival da própria partida. Dentro de uma liga, ela não compara a região com as outras.
 - **Por que a presença muda quando filtro um time, um lado ou o ouro?** Com esses filtros sobra um time por partida, e a presença conta só os picks e bans dele. O site avisa isso na legenda das barras.
 - **Quanto pesam os dados?** São 13 arquivos CSV de 2014 a 2026, com 858 MB e 1,2 milhão de linhas. O site lê só os JSON já agregados, em `docs/data`.

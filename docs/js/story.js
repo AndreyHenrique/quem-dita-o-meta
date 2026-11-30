@@ -59,6 +59,8 @@ const K = {
   sync2: ex[2].champ, sync2r: fmtNum(ex[2].r, 2),
   adLater: fmtPct(ad.share_cblol_later), adSame: fmtPct(ad.share_same_patch), adEarlier: fmtPct(ad.share_cblol_earlier),
   pairedShare: fmtPct(insights.h1.lag_similarity.LCK.paired.share_prev_better),
+  pairedPAdj: fmtNum(Math.min(1, 5 * insights.h1.lag_similarity.LCK.paired.wilcoxon_p), 2), // Bonferroni: 5 ligas
+  syncN: story.sync.nChamps, syncMed: fmtNum(story.sync.medianR, 2),
   aatroxCb: fmtPct(aatrox.cblol), aatroxAs: fmtPct(aatrox.asia),
   kpmCb: fmtNum(pace.CBLOL.kpm, 2), kpmLck: fmtNum(pace.LCK.kpm, 2), kpmLpl: fmtNum(pace.LPL.kpm, 2),
   cbCb: fmtPct(h2.CBLOL.comeback_rate), cbLck: fmtPct(h2.LCK.comeback_rate), cbLpl: fmtPct(h2.LPL.comeback_rate),

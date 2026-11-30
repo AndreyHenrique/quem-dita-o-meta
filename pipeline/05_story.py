@@ -215,7 +215,8 @@ def sync(teams: pd.DataFrame, players: pd.DataFrame) -> dict:
     best = sorted(scored, key=lambda s: -(s[1] * s[2]))[:3]
     ex = [{"champ": c, "r": r, "cblol": series("CBLOL", c), "lck": series("LCK", c), "lpl": series("LPL", c)}
           for c, r, _ in best]
-    return {"patches": patches, "examples": ex}
+    return {"patches": patches, "examples": ex, "nChamps": len(scored),
+            "medianR": round(float(np.median([s[1] for s in scored])), 4)}
 
 
 def main() -> None:

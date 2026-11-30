@@ -124,10 +124,11 @@ node slides/final/render_pdf.mjs   # gera entrega/apresentacao.pdf (precisa do E
 - [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon): nomes, classes e ícones dos campeões.
 
 - LTA Sul (2025) → CBLOL e LTA Norte (2025) → LCS; os playoffs cruzados da LTA vão para a região de cada equipe. O ano é o do calendário da partida.
-- Partidas com cobertura parcial (LPL 2025) entram nas estatísticas de draft, mas não nas de ouro aos 15 min.
-- **H1 (atraso do meta)**: a adoção de um campeão (primeiro patch com ≥ 30% de presença) só é comparada nos patches que as duas ligas jogaram. Sem isso, um patch que só a outra liga jogou (ex.: 15.01, antes de o CBLOL começar) virava um atraso falso; a primeira versão da análise tinha esse erro.
+- Partidas com cobertura parcial (LPL 2025, 126 partidas da LPL 2026 e 12 internacionais de 2025) entram nas estatísticas de draft, mas não nas de ouro aos 15 min.
+- **H1 (atraso do meta)**: a adoção de um campeão (primeiro patch com ≥ 30% de presença) só é comparada nos patches que as duas ligas jogaram. Sem isso, um patch que só a outra liga jogou (ex.: 15.01, antes de o CBLOL começar) virava um atraso falso; a primeira versão da análise tinha esse erro. A semelhança com a LCK do patch anterior (p = 0,02) não é significativa ao corrigir pelas cinco ligas testadas (Bonferroni, p = 0,09).
+- **Sincronia**: Gwen, Kalista e Yone são os exemplos mais visíveis; a correlação mediana CBLOL × LCK de 42 campeões frequentes é 0,82 (médias móveis de 3 patches).
 - **Histórico internacional**: a região de cada time vem da liga doméstica em que ele mais jogou no ano; para 2014–2015 (sem ligas asiáticas e brasileira nos CSVs) e alguns times de ligas menores, a região foi preenchida à mão em `05_story.py`. Confrontos entre times da mesma região ficam de fora.
 - **Adoção no explorador**: recalculada no navegador, com a mesma regra do pipeline, para responder ao intervalo de patches. No período completo, os resultados são os mesmos. Os valores-p valem para o CBLOL no período completo.
-- **H3**: a diferença de ouro aos 15 min é medida contra o oponente direto, então só é comparável entre regiões nos torneios internacionais.
+- **H3**: a diferença de ouro aos 15 min é medida contra o oponente direto, então só é comparável entre regiões nos torneios internacionais. São 14 jogos contra LCK e LPL; no topo, o intervalo de 95% inclui zero (−859 a +249).
 
 *League of Legends* é marca da Riot Games, que não endossa este projeto.
