@@ -35,7 +35,7 @@ GROUP_ORDER = ["CBLOL", "LCK", "LPL", "LEC", "LCS", "LCP", "INT"]
 GROUP_LABEL = {
     "CBLOL": "CBLOL (LTA Sul em 2025)", "LCK": "LCK (Coreia)", "LPL": "LPL (China)",
     "LEC": "LEC (Europa)", "LCS": "LCS (LTA Norte em 2025)", "LCP": "LCP (Pacífico)",
-    "INT": "Internacionais (First Stand, MSI, Worlds)",
+    "INT": "Internacionais (First Stand, MSI, EWC, Worlds)",
 }
 POSITIONS = ["top", "jng", "mid", "bot", "sup"]
 MIN_PLAYER_GAMES = 8

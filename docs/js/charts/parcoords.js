@@ -119,5 +119,6 @@ export function parcoords(el, { groups, onSelect, onFilter }) {
   }
 
   function clear() { brushes.clear(); } // o próximo render remove as seleções visuais
-  return { render, clear };
+  const active = () => AXES.filter(a => brushes.has(a.k)).map(a => a.label);
+  return { render, clear, active };
 }

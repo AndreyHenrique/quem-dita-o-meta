@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261130">
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body>
   <header class="hero" id="topo">
@@ -159,7 +159,7 @@
     <header class="wrap explorer-head">
       <p class="chapter-n">Explorador</p>
       <h2>Explore você mesmo</h2>
-      <p class="prose">As visões abaixo são coordenadas. Os filtros da barra valem para todas, e <strong>cada gráfico também filtra os outros</strong>: clique num campeão, numa liga, num jogador ou numa posição, ou arraste sobre a linha do tempo, os gráficos por patch, a curva de ouro e os eixos dos jogadores. O que estiver ativo aparece numa barra no pé da tela, de onde você pode desfazer.</p>
+      <p class="prose">As visões abaixo são coordenadas. Os filtros da barra valem para todas, com as exceções indicadas em cada gráfico, e <strong>cada gráfico também filtra os outros</strong>: clique num campeão, numa liga, num jogador ou numa posição, ou arraste sobre a linha do tempo, os gráficos por patch, a curva de ouro e os eixos dos jogadores. O que estiver ativo aparece numa barra no pé da tela, de onde você pode desfazer.</p>
     </header>
 
   <!-- Barra de filtros globais: tudo abaixo dela responde a estes controles -->
@@ -295,7 +295,7 @@
           <figure class="card">
             <figcaption>
               <h3><span class="q">Q4</span> Taxa de viradas por liga</h3>
-              <p>% das partidas vencidas por quem estava atrás por 1.500 de ouro ou mais aos 15 min. Barras finas = intervalo de confiança de 95%.</p>
+              <p>% das partidas vencidas por quem estava atrás por 1.500 de ouro ou mais aos 15 min. Barras finas = intervalo de confiança de 95%. Segue patches e lado, não o time nem a faixa de ouro.</p>
               <p class="how">Clique numa liga para compará-la.</p>
             </figcaption>
             <div class="chart" id="comeback"></div>
@@ -308,7 +308,7 @@
           <figure class="card">
             <figcaption>
               <h3><span class="q">Q5</span> Vitórias do lado azul</h3>
-              <p>% de vitórias do time do lado azul, por liga (ponto), com intervalo de confiança de 95% (traço). A linha vertical marca 50%, que é o esperado sem vantagem de lado.</p>
+              <p>% de vitórias do time do lado azul, por liga (ponto), com intervalo de confiança de 95% (traço). A linha vertical marca 50%, que é o esperado sem vantagem de lado. Segue só os patches.</p>
               <p class="how">Clique numa liga para compará-la.</p>
             </figcaption>
             <div class="chart" id="blueside"></div>
@@ -318,7 +318,7 @@
           <figure class="card">
             <figcaption>
               <h3><span class="q">Q5</span> Lado azul ao longo dos patches</h3>
-              <p>Média móvel de 3 patches para as duas ligas selecionadas.</p>
+              <p>Média móvel de 3 patches para as duas ligas selecionadas, com todos os times; a faixa clara marca o período.</p>
               <p class="how">No computador, arraste sobre o gráfico para filtrar o período (no celular, use a linha do tempo).</p>
             </figcaption>
             <div class="chart" id="bluepatch"></div>
@@ -365,7 +365,7 @@
           <div class="chart" id="parcoords"></div>
           <div class="legend" id="pc-legend"></div>
           <p class="note filter-note" id="pc-filters" aria-live="polite"></p>
-          <p class="note">Atenção: as diferenças de ouro e de CS aos 15 minutos são medidas contra o adversário da <em>mesma liga</em>, então a média de cada liga fica perto de zero. Para comparar regiões, veja os confrontos internacionais abaixo. O filtro de lado não se aplica a esta seção, porque os dados de jogador são somados por ano.</p>
+          <p class="note">Atenção: as diferenças de ouro e de CS aos 15 minutos são medidas contra o adversário da <em>mesma liga</em>, então a média de cada liga fica perto de zero. Para comparar regiões, veja os confrontos internacionais abaixo. Os dados de jogador são somados por ano: o filtro de lado não se aplica a esta seção, e o de patches só define o ano quando o período fica inteiro em 2025 ou em 2026.</p>
         </figure>
 
         <div class="grid two">
@@ -441,9 +441,9 @@
     <p><strong>Ferramentas:</strong> Python (pandas, SciPy) para o tratamento; D3.js v7 para as visualizações. Código no <a href="https://github.com/AndreyHenrique/quem-dita-o-meta">GitHub</a>. Riot Games não endossa este projeto.</p>
   </footer>
 
-  <div class="selection" id="selection" role="region" aria-label="Filtros ativos" hidden></div>
+  <div class="selbar" id="selection" role="region" aria-label="Filtros ativos" hidden></div>
   <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-  <script type="module" src="js/main.js?v=20261130"></script>
-  <script type="module" src="js/story.js?v=20261130"></script>
+  <script type="module" src="js/main.js?v=20261201"></script>
+  <script type="module" src="js/story.js?v=20261201"></script>
 </body>
 </html>

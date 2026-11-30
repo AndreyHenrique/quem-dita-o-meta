@@ -117,6 +117,7 @@ function choosePreset(v) {
 }
 /** Intervalo escolhido arrastando (linha do tempo ou gráficos por patch). */
 function brushRange(range) {
+  if (range[0] === state.range[0] && range[1] === state.range[1]) return;
   applyRange(range, false);
   if (!publish({ year: null })) updateAll();
 }
@@ -130,7 +131,7 @@ function compareWith(i) {
 const goldActive = g => g && !(g[0] <= -6000 && g[1] >= 6000);
 function brushGold(g) {
   const next = goldActive(g) ? g : null;
-  if (JSON.stringify(next) === JSON.stringify(state.gold)) return;
+  if (JSON.stringify(next) === JSON.stringify(state.gold)) { renderMatch(); return; } // redesenha a faixa no lugar certo
   state.gold = next;
   updateAll();
 }
@@ -163,7 +164,7 @@ const bluePatch = patchLines($("bluepatch"), { patches: meta.patches, yLabel: "v
 const pc = parcoords($("parcoords"), {
   groups: G,
   onSelect: k => { state.player = k; renderPlayers(false); },
-  onFilter: f => { renderTable(f); renderPool(f); },
+  onFilter: f => { renderTable(f); renderPool(f); renderSelection(); },
 });
 const pool = poolBars($("pool"), { champions: CH, onSelect: selectChamp });
 const h3 = divergingBars($("h3"), {
@@ -173,8 +174,11 @@ const h3 = divergingBars($("h3"), {
 // Busca de campeão
 $("champ-list").replaceChildren(...CH.map(c => { const o = document.createElement("option"); o.value = c.n; return o; }));
 $("champ-search").addEventListener("change", e => {
-  const i = meta.champByName.get(e.target.value.trim());
-  if (i != null) selectChamp(i);
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) { selectChamp(null); return; }
+  const i = CH.findIndex(c => c.n.toLowerCase() === q);
+  if (i >= 0) selectChamp(i);
+  e.target.value = state.champ == null ? "" : CH[state.champ].n;
 });
 $("champ-clear").addEventListener("click", () => selectChamp(null));
 
@@ -312,7 +316,7 @@ function renderMatch() {
   ]);
   if (state.gold) {
     setFinding("gold-finding", `Filtro de ouro aos 15 min: ${goldLabel()}.`,
-      `${fmtInt(focusRows.length)} partidas de ${leagueShort(state.league)}. A rede, a dispersão, as barras e a presença do campeão mais escolhido usam só elas.`);
+      `${fmtInt(focusRows.length)} partidas de ${leagueShort(state.league)}. A rede, a dispersão e as barras usam só elas.`);
   } else if (c != null) {
     const withGold = champRows.filter(r => r.gd15 != null);
     setFinding("gold-finding", `Com ${CH[c].n} no time (${leagueShort(state.league)}):`, champRows.length
@@ -561,6 +565,8 @@ function activeFilters() {
   if (!isFull(state.range)) add(`Patches: ${meta.patches[state.range[0]]} a ${meta.patches[state.range[1]]}`, () => choosePreset("all"));
   if (state.gold) add(`Ouro aos 15: ${goldLabel()}`, () => { state.gold = null; updateAll(); });
   if (state.champ != null) add(`Campeão: ${CH[state.champ].n}`, () => publish({ champ: null }));
+  const axes = pc.active();
+  if (axes.length) add(`Eixos: ${axes.join(", ")}`, () => { pc.clear(); renderPlayers(false); });
   if (shared.pos != null) add(`Posição: ${POS_LABEL[shared.pos]}`, () => publish({ pos: null }));
   if (shared.year != null && shared.year < 2025) add(`Ano no histórico: ${shared.year}`, () => publish({ year: null }));
   return items;
@@ -590,6 +596,7 @@ function clearAll() {
   refreshLeagueControls(); refreshTeams(); setSide("all");
   applyRange(FULL, false);
   pc.clear();
+  state.year = 2026; state.player = null; setYearSeg(2026);
   publish({ league: null, champ: null, pos: null, region: null, year: null });
   updateAll();
 }
@@ -614,8 +621,10 @@ subscribe(changed => {
   }
   if ("year" in changed) {
     // O explorador cobre 2025 e 2026; anos anteriores destacam só o histórico internacional.
-    if (shared.year === 2025 || shared.year === 2026) { applyRange(rangeOfYear(shared.year), true); rangeChanged = true; }
-    else if (state.rangeFromYear) { applyRange(FULL, false); rangeChanged = true; }
+    if (shared.year === 2025 || shared.year === 2026) applyRange(rangeOfYear(shared.year), true);
+    else if (state.rangeFromYear) applyRange(FULL, false);
+    // O intervalo pode ter mudado antes do publish (linha do tempo, botões): recalcula o recorte sempre.
+    rangeChanged = true;
   }
   if (rangeChanged || "league" in changed) updateAll(); else updateLight();
 });

@@ -14,9 +14,11 @@ export function timeline(el, { patches, onBrush }) {
     if (silent) return;
     if (!ev.selection) { set([0, patches.length - 1]); onBrush(current); return; }
     const [a, b] = ev.selection;
-    const i0 = Math.max(0, Math.round((a - m.l) / x.step()));
-    const i1 = Math.min(patches.length - 1, Math.round((b - m.l) / x.step()) - 1);
-    if (i1 < i0) return;
+    // Entram os patches cujo centro está na faixa; se ela for estreita demais, o patch sob o meio dela.
+    const pos = px => (px - m.l - x.bandwidth() / 2) / x.step();
+    const clamp = i => Math.max(0, Math.min(patches.length - 1, i));
+    let i0 = clamp(Math.ceil(pos(a) - 1e-6)), i1 = clamp(Math.floor(pos(b) + 1e-6));
+    if (i1 < i0) i0 = i1 = clamp(Math.round(pos((a + b) / 2)));
     current = [i0, i1];
     if (ev.type === "end") { snap(); onBrush(current); }
     else onBrush(current, true);
@@ -24,7 +26,9 @@ export function timeline(el, { patches, onBrush }) {
 
   function snap() {
     silent = true;
-    gBrush.call(brush.move, [x(patches[current[0]]), x(patches[current[1]]) + x.bandwidth()]);
+    // Com tudo selecionado não há faixa: assim dá para arrastar uma nova em qualquer ponto.
+    const full = current[0] === 0 && current[1] === patches.length - 1;
+    gBrush.call(brush.move, full ? null : [x(patches[current[0]]), x(patches[current[1]]) + x.bandwidth()]);
     silent = false;
   }
   function set(range) { current = range; if (x) snap(); }

@@ -316,13 +316,14 @@ tr.row.sel td { background: #232325; color: var(--text); }
 .legend .mini:hover { border-color: var(--gold); }
 .legend .mini.on { color: var(--text); border-color: var(--gold); background: #232325; }
 
-.selection {
+/* Nome próprio: ".selection" é a classe da faixa que o brush do D3 desenha nos gráficos. */
+.selbar {
   position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 45;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px);
   background: rgba(18, 18, 19, .96); border: 1px solid var(--gold-2); border-radius: 14px; padding: 8px 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .55); font-size: 13px;
 }
-.selection[hidden] { display: none; }
+.selbar[hidden] { display: none; }
 .sel-title { color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
 .chip {
   display: inline-flex; align-items: center; gap: 8px; background: #232325; color: var(--text);
@@ -331,7 +332,7 @@ tr.row.sel td { background: #232325; color: var(--text); }
 .chip:hover { border-color: var(--gold); }
 .chip span { color: var(--text-3); font-size: 11px; }
 .chip.clear { background: transparent; color: var(--gold); }
-.selection a { font-size: 13px; }
+.selbar a { font-size: 13px; }
 body.has-selection .foot { padding-bottom: 130px; }
 body.has-selection .scrolly .graphic { padding-bottom: 56px; }
 
@@ -350,7 +351,7 @@ body.has-selection .scrolly .graphic { padding-bottom: 56px; }
   .g-chart { height: 40vh; }
   body.has-selection .scrolly .graphic { padding-bottom: 0; }
   .scrolly .g-hint { display: none; }
-  .selection { bottom: 6px; max-height: 24vh; overflow: auto; flex-wrap: nowrap; overflow-x: auto; padding: 6px 8px; }
-  .selection > * { flex: 0 0 auto; }
+  .selbar { bottom: 6px; max-height: 24vh; overflow: auto; flex-wrap: nowrap; overflow-x: auto; padding: 6px 8px; }
+  .selbar > * { flex: 0 0 auto; }
   .sel-title { display: none; }
 }
