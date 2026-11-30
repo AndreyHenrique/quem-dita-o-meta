@@ -4,12 +4,12 @@
 - PDF: [entrega/apresentacao.pdf](../../entrega/apresentacao.pdf)
 - Site: https://quem-dita-o-meta.vercel.app
 
-A apresentação é **online** e precisa durar **de 10 a 15 minutos**. O plano soma **13 min 05 s**, com 6 min 30 s para Andrey e 6 min 35 s para Célio. Isso deixa cerca de 2 minutos de folga para atrasos da chamada. A divisão das falas é uma proposta: troquem como preferirem, mantendo os tempos.
+A apresentação é **online** e precisa durar **de 10 a 15 minutos**. O plano soma **13 min 05 s**, com 6 min 45 s para Andrey e 6 min 20 s para Célio. Isso deixa cerca de 2 minutos de folga para atrasos da chamada. A divisão das falas é uma proposta: troquem como preferirem, mantendo os tempos.
 
 ## Apresentação online
 
 - **Uma pessoa compartilha a tela do começo ao fim** (sugestão: Andrey). Abram os slides e o site em abas da mesma janela do navegador e compartilhem a janela inteira, para alternar sem parar o compartilhamento.
-- **Na parte do Célio na demonstração, Célio fala e Andrey clica**, seguindo os passos numerados do slide 10. Ensaiem essa troca. Se preferirem, Célio passa a compartilhar a tela no slide 10; isso custa uns 10 segundos.
+- **Na parte do Célio na demonstração (passos 1 a 5), Célio fala e Andrey clica**, seguindo os passos numerados do slide 10; nos passos 6 a 10, Andrey fala e clica. Ensaiem essa troca. Se preferirem, Célio passa a compartilhar a tela no slide 10; isso custa uns 10 segundos.
 - Para ver as notas enquanto compartilha, usem um segundo monitor ou deixem este roteiro aberto em outro aparelho.
 - Zoom do navegador em 100%, janela maximizada, outras abas e notificações fechadas.
 - Microfone e câmera testados antes; quem não está falando fica no mudo.
@@ -56,14 +56,14 @@ Menos de 10 minutos também perde pontos.
 | --- | --- | --- | --- | --- |
 | 1 | Capa | Andrey | 0:00 | 15 s |
 | 2 | O problema | Andrey | 0:15 | 35 s |
-| 3 | Seis perguntas | Andrey | 0:50 | 35 s |
-| 4 | Os dados | Célio | 1:25 | 50 s |
+| 3 | Seis perguntas | Célio | 0:50 | 35 s |
+| 4 | Os dados | Andrey | 1:25 | 50 s |
 | 5 | A solução e as tecnologias | Célio | 2:15 | 35 s |
 | 6 | Escolha de cada forma | Célio | 2:50 | 45 s |
 | 7 | Os dois gráficos especiais | Célio | 3:35 | 40 s |
 | 8 | Cores | Célio | 4:15 | 20 s |
 | 9 | Visões coordenadas | Andrey | 4:35 | 30 s |
-| 10 | Demonstração ao vivo | Andrey e Célio | 5:05 | 2 min 40 s |
+| 10 | Demonstração ao vivo | Célio e Andrey | 5:05 | 2 min 40 s |
 | 11 | Q1 · distância | Célio | 7:45 | 35 s |
 | 12 | H1 · atraso do meta | Andrey | 8:20 | 50 s |
 | 13 | Q3 · sotaque | Andrey | 9:10 | 30 s |
@@ -84,11 +84,11 @@ Olá! Somos Andrey e Célio, e este é o “Quem dita o meta?”. Comparamos o C
 
 Em volta do CBLOL circulam ideias fortes: que o Brasil copia o meta da Ásia com atraso, que aqui os jogos são mais caóticos e que a distância para o topo é grande. O meta é o conjunto de campeões que vale a pena escolher em cada momento, e ele muda a cada patch, a atualização do jogo. As tabelas de classificação não dizem se essas ideias são verdade, nem onde o Brasil fica para trás.
 
-### 3. Seis perguntas · Andrey · 0:50 · 35 s
+### 3. Seis perguntas · Célio · 0:50 · 35 s
 
 Transformamos isso em seis perguntas: quão longe o CBLOL está do topo desde 2014; se ele copia o meta asiático com atraso, a nossa H1; que campeões e duplas formam o meta; se o CBLOL tem mais lutas e mais viradas, a H2; se o lado do mapa dá vantagem; e, na H3, onde os brasileiros perdem para a Ásia. No site, cada gráfico traz a pergunta que ajuda a responder.
 
-### 4. Os dados · Célio · 1:25 · 50 s
+### 4. Os dados · Andrey · 1:25 · 50 s
 
 Os dados vêm do Oracle’s Elixir, que publica gratuitamente um arquivo CSV por ano com as partidas profissionais. Baixamos os treze arquivos, de 2014 a 2026, os dois últimos por script: são 858 megabytes e 1,2 milhão de linhas, com doze linhas por partida e 165 colunas, entre categorias, números e datas. Os ícones dos campeões vêm do Data Dragon, da Riot. Em Python, filtramos as seis ligas principais e os internacionais, limpamos os nomes das ligas, atribuímos a região de cada time e geramos os arquivos JSON que o site lê. De 2025 e 2026, ficamos com 5.579 partidas.
 
@@ -112,12 +112,12 @@ Cada cor tem um papel fixo: azul é a liga em foco, laranja a comparada, cinza o
 
 O ponto central é a coordenação: todo gráfico também é um filtro. Um clique na LEC dentro da história faz o explorador passar a comparar o CBLOL com ela. Dá para clicar em campeões, ligas, posições, anos e jogadores, ou arrastar sobre o tempo, o ouro e os eixos. Uma barra mostra os filtros ativos. Vamos ver ao vivo.
 
-### 10. Demonstração ao vivo · Andrey e Célio · 5:05 · 2 min 40 s
+### 10. Demonstração ao vivo · Célio e Andrey · 5:05 · 2 min 40 s
 
 As aspas são a fala; o resto é o que fazer na tela. Quem compartilha a tela faz os cliques.
 
 
-**ANDREY (1 min 20 s)**
+**CÉLIO (1 min 20 s)**
 
 1. Prólogo. “Cada quadrado é um jogo: em trinta jogos contra coreanos e chineses desde 2014, o Brasil venceu um.”
 2. Capítulo 1, nas barras, clicar em LEC. “Clico na LEC: ela é destacada, e a barra de filtros avisa que o site compara com ela.”
@@ -125,7 +125,7 @@ As aspas são a fala; o resto é o que fazer na tela. Quem compartilha a tela fa
 4. Clicar em “Limpar tudo”. No fim do capítulo 2, clicar no Aatrox. “No sotaque brasileiro, clico no Aatrox.”
 5. Clicar em “ver no explorador”. “O explorador já chega filtrado.”
 
-**CÉLIO (1 min 20 s)**
+**ANDREY (1 min 20 s)**
 
 6. Seção O meta. “A rede destaca as duplas do Aatrox; nas barras, as mais frequentes são com Alistar e Ryze.”
 7. Adoção. “Nos patches em comum, o Aatrox passou de 30% de presença no CBLOL, mas não na LCK, na LPL, na LCS nem na LCP; em relação à LEC, chegou ao CBLOL dois patches depois.”
