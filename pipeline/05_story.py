@@ -28,7 +28,7 @@ ins = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ins)
 DOMESTIC = ins.DOMESTIC
 
-# ------------------------------------------------------------------ histórico
+# Histórico
 REGION = {"CBLOL": "CBLOL", "LTA S": "CBLOL", "LCK": "LCK", "OGN": "LCK", "LPL": "LPL",
           "LEC": "LEC", "EU LCS": "LEC", "LCS": "LCS", "NA LCS": "LCS", "LTA N": "LCS",
           "LMS": "PCS", "PCS": "PCS", "LCP": "PCS", "VCS": "VCS", "LJL": "LJL", "TCL": "TCL",
@@ -92,7 +92,7 @@ def history() -> dict:
     }
 
 
-# ------------------------------------------------------------------ 2025-2026
+# 2025-2026
 def team_rows() -> pd.DataFrame:
     teams = pd.read_parquet(PROC / "teams.parquet")
     cols = ["gameid", "side", "ckpm", "teamkills", "firstblood", "firstdragon", "firsttower", "firstbaron",

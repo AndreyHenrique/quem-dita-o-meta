@@ -1,6 +1,6 @@
-# Roteiro de apresentação — Quem dita o meta? (checkpoint, 5 min)
+# Roteiro de apresentação: Quem dita o meta? (checkpoint, 5 min)
 
-Slides: https://claude.ai/artifact/SjznusmU31jHTRkyqb1ubN (as mesmas falas estão nas notas do apresentador).
+Slides: [deck](deck/project/slides) (as mesmas falas estão nas notas do apresentador).
 Site: https://andreyhenrique.github.io/quem-dita-o-meta/ (local: `python -m http.server 8765 --directory docs` → http://localhost:8765).
 
 ## Antes de gravar

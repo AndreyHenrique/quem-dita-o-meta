@@ -1,6 +1,6 @@
 # Roteiro da apresentação final: Quem dita o meta?
 
-- Slides: https://claude.ai/artifact/TgMmzvBabNtcJydtZVnVaM (as falas estão nas notas do apresentador)
+- Slides: [deck](deck/project/slides) (as falas estão nas notas do apresentador)
 - PDF: [entrega/apresentacao.pdf](../../entrega/apresentacao.pdf)
 - Site: https://quem-dita-o-meta.vercel.app
 

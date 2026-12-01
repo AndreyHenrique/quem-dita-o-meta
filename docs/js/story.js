@@ -35,7 +35,7 @@ const pickLeague = l => { if (l !== "CBLOL") publish({ league: shared.league ===
 const hitRect = (rows_, x, y, w, h) => rows_.selectAll("rect.hit").data(d => [d]).join(e => e.insert("rect", ":first-child").attr("class", "hit"))
   .attr("x", x).attr("y", y).attr("width", w).attr("height", h).attr("fill", "transparent");
 
-// ------------------------------------------------------------------ números do texto
+// Números do texto
 const H = story.history;
 const ranking = H.ranking.map(d => ({ ...d, rate: d.w / d.n }));
 const rateOf = r => ranking.find(d => d.region === r).rate;
@@ -71,7 +71,7 @@ const K = {
 };
 document.querySelectorAll("[data-k]").forEach(el => { el.textContent = String(K[el.dataset.k] ?? "–"); });
 
-// ------------------------------------------------------------------ utilidades
+// Utilidades
 function frame(sec) {
   const chartEl = sec.querySelector(".g-chart");
   const svg = d3.select(chartEl).append("svg");
@@ -101,7 +101,7 @@ function setTitle(f, text, icon, kicker) {
 const tipOn = (sel, fn) => sel.on("pointerenter", (ev, d) => showTip(ev, { foot: "Clique para filtrar.", ...fn(d) }))
   .on("pointermove", moveTip).on("pointerleave", hideTip);
 
-// ------------------------------------------------------------------ Prólogo: um quadrado por jogo
+// Prólogo: um quadrado por jogo
 function prologo(f) {
   const games = H.vsAsia.map((d, i) => ({ ...d, i }));
   const years = d3.range(H.years[0], H.years[1] + 1);
@@ -167,7 +167,7 @@ function prologo(f) {
   };
 }
 
-// ------------------------------------------------------------------ Capítulo 1: ranking de regiões e série anual
+// Capítulo 1: ranking de regiões e série anual
 function regioes(f) {
   const years = d3.range(H.years[0], H.years[1] + 1);
   const BASE = [
@@ -265,7 +265,7 @@ function regioes(f) {
   };
 }
 
-// ------------------------------------------------------------------ Capítulo 2: sincronia, adoção e sotaque
+// Capítulo 2: sincronia, adoção e sotaque
 function metaChart(f) {
   const P = story.sync.patches;
   const keep = P.map((_, i) => i).filter(i => ex.some(e => e.cblol[i] != null || e.lck[i] != null));
@@ -430,7 +430,7 @@ function metaChart(f) {
   };
 }
 
-// ------------------------------------------------------------------ Capítulo 3: um ponto com IC por liga
+// Capítulo 3: um ponto com IC por liga
 function caos(f) {
   const ci = (v, lo, hi) => ({ v, lo, hi });
   const M = {
@@ -484,7 +484,7 @@ function caos(f) {
   };
 }
 
-// ------------------------------------------------------------------ Capítulo 4: diferença de ouro aos 15 min por posição
+// Capítulo 4: diferença de ouro aos 15 min por posição
 function cedo(f) {
   const all = new Map(h3.CBLOL_vs_all.by_position.map(d => [d.position, d]));
   const asia = new Map(h3.CBLOL_vs_LCK_LPL.by_position.map(d => [d.position, d]));
@@ -531,7 +531,7 @@ function cedo(f) {
   };
 }
 
-// ------------------------------------------------------------------ Epílogo: descobertas extras
+// Epílogo: descobertas extras
 (function discoveries() {
   const el = document.getElementById("discoveries");
   if (!el) return;
@@ -551,7 +551,7 @@ function cedo(f) {
   }));
 })();
 
-// ------------------------------------------------------------------ motor do scroll
+// Motor do scroll
 const builders = { prologo, regioes, meta: metaChart, caos, cedo };
 const sections = [...document.querySelectorAll(".scrolly")].map(sec => {
   const update = builders[sec.dataset.chart](frame(sec));

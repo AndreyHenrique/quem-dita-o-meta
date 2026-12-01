@@ -38,7 +38,7 @@ const state = {
   gold: null, champ: null, pos: 3, year: 2026, player: null,
 };
 
-// ------------------------------------------------------------------ cabeçalho
+// Cabeçalho
 const nGames = new Set(rows.map(r => r.gid)).size;
 const tiles = [
   ["Partidas profissionais", fmtInt(nGames)],
@@ -54,7 +54,7 @@ $("tiles").replaceChildren(...tiles.map(([l, v]) => {
 }));
 $("data-range").textContent = `janeiro de 2025 a ${new Date(meta.updated + "T12:00").toLocaleDateString("pt-BR", { month: "long", year: "numeric" })} (${fmtInt(nGames)} partidas)`;
 
-// ------------------------------------------------------------------ filtros
+// Filtros
 function fillSelect(sel, opts, value) {
   sel.replaceChildren(...opts.map(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; return o; }));
   sel.value = String(value);
@@ -122,7 +122,7 @@ function brushRange(range) {
   if (!publish({ year: null })) updateAll();
 }
 
-// ------------------------------------------------------------------ ações dos gráficos
+// Ações dos gráficos
 const selectChamp = c => publish({ champ: c == null ? null : CH[c].n });
 function compareWith(i) {
   if (i === state.league) return;
@@ -144,7 +144,7 @@ const goldLabel = () => {
   return `de ${fmtSigned(a)} a ${fmtSigned(b)}`;
 };
 
-// ------------------------------------------------------------------ visões
+// Visões
 const tl = timeline($("timeline"), {
   patches: meta.patches,
   onBrush: (range, live) => {
@@ -374,7 +374,7 @@ function renderMatch() {
   ]);
 }
 
-// ------------------------------------------------------------------ H1: quem adota primeiro (calculado no recorte)
+// H1: quem adota primeiro (calculado no recorte)
 function renderAdoption() {
   const focus = state.league, F = leagueShort(focus), c = state.champ;
   const data = d3.range(6).filter(i => i !== focus).map(o => {
@@ -424,7 +424,7 @@ function renderAdoption() {
   }
 }
 
-// ------------------------------------------------------------------ Jogadores
+// Jogadores
 $("p-clear").addEventListener("click", () => { pc.clear(); renderPlayers(false); });
 $("p-search").addEventListener("change", e => {
   const name = e.target.value.trim().toLowerCase();
@@ -547,7 +547,7 @@ function renderVerdicts() {
   }));
 }
 
-// ------------------------------------------------------------------ barra de filtros ativos
+// Barra de filtros ativos
 function activeFilters() {
   const items = [];
   const add = (label, remove) => items.push({ label, remove });
@@ -601,7 +601,7 @@ function clearAll() {
   updateAll();
 }
 
-// ------------------------------------------------------------------ seleção compartilhada com a história
+// Seleção compartilhada com a história
 subscribe(changed => {
   let rangeChanged = false;
   if ("league" in changed) {
@@ -629,7 +629,7 @@ subscribe(changed => {
   if (rangeChanged || "league" in changed) updateAll(); else updateLight();
 });
 
-// ------------------------------------------------------------------ inicialização
+// Inicialização
 updateAll();
 renderVerdicts();
 // Link compartilhável: ?campeao=Rumble pré-seleciona um campeão.

@@ -51,7 +51,7 @@ def logistic_fit(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     return float(w[0]), float(w[1])
 
 
-# ---------------------------------------------------------------- H1
+# H1
 def presence_table(teams_draft: pd.DataFrame) -> pd.DataFrame:
     """Presença (pick + ban) por liga, patch e campeão."""
     picks = teams_draft.melt(id_vars=["gameid", "grp", "patch"], value_vars=["top", "jng", "mid", "bot", "sup"],
@@ -144,7 +144,7 @@ def h1(teams_draft: pd.DataFrame) -> dict:
     return {"lag_similarity": res, "adoption": adopt, "threshold": THR, "similarity": sim}
 
 
-# ---------------------------------------------------------------- H2
+# H2
 def h2(teams: pd.DataFrame) -> dict:
     t = teams[(teams["datacompleteness"] == "complete") & teams["golddiffat15"].notna()]
     out = {}
@@ -177,7 +177,7 @@ def h2(teams: pd.DataFrame) -> dict:
             "note": "LPL 2025 tem cobertura parcial (sem ouro aos 15); entra só com 2026."}
 
 
-# ---------------------------------------------------------------- Lado azul
+# Lado azul
 def blue(teams: pd.DataFrame) -> dict:
     b = teams[teams["side"] == "Blue"]
     out = {}
@@ -190,7 +190,7 @@ def blue(teams: pd.DataFrame) -> dict:
     return out
 
 
-# ---------------------------------------------------------------- H3
+# H3
 def h3(players: pd.DataFrame) -> dict:
     """Compara jogadores de times brasileiros contra adversários de LCK/LPL em torneios internacionais,
     onde as diferenças aos 15 minutos são medidas contra o mesmo oponente direto."""
@@ -240,11 +240,11 @@ def main() -> None:
     (OUT / "insights.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Resumo legível
-    print("H1 — melhor defasagem (similaridade do meta CBLOL[p] x liga[p-lag]):")
+    print("H1, melhor defasagem (similaridade do meta CBLOL[p] x liga[p-lag]):")
     for k, v in out["h1"]["lag_similarity"].items():
         r = {lag: round(x["r"], 3) for lag, x in v["by_lag"].items()}
         print(f"  {k}: best_lag={v['best_lag']}  {r}  pareado={v['paired']}")
-    print("H1 — adoção (>=30% presença):")
+    print("H1, adoção (>=30% presença):")
     for k, v in out["h1"]["adoption"].items():
         print(f"  {k}: {v}")
     print("H2:")

@@ -161,7 +161,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "games.json").write_text(json.dumps({"cols": cols, "rows": rows}, separators=(",", ":")), encoding="utf-8")
 
-    # ---------------- Jogadores ----------------
+    # Jogadores
     p = players.copy()
     for c in ["kills", "deaths", "assists", "teamkills", "dpm", "damageshare", "cspm", "vspm",
               "earned gpm", "golddiffat15", "csdiffat15", "xpdiffat15", "result"]:
@@ -198,7 +198,7 @@ def main() -> None:
             for r in agg.itertuples(index=False)]
     (OUT / "players.json").write_text(json.dumps({"cols": pcols, "rows": prow}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # ---------------- Metadados ----------------
+    # Metadados
     meta = {
         "updated": str(dates.max().date()) if dates.notna().any() else None,
         "groups": [{"id": g, "label": GROUP_LABEL[g]} for g in GROUP_ORDER],
